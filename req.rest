@@ -12,3 +12,15 @@ Content-Type: application/json
         "value": "12"
     }]
 }
+
+###
+GET {{host}}/pre/solana/config
+
+###
+GET {{host}}/pre/solana/token-config
+
+###
+GET {{host}}/pre/solana/token-config/5CrJE5YZSUCAsGt1HcJVpDEZUY8BDRF5yGAa18eD7nkj
+
+###
+GET {{host}}/pre/solana/ex-token

@@ -1,0 +1,1080 @@
+{
+  "address": "7yLvKp7HfX9uwtDrZckuit3eJZok49mbAy9uzfik8rbY",
+  "metadata": {
+    "name": "trading_engine",
+    "version": "0.1.0",
+    "spec": "0.1.0",
+    "description": "Created with Anchor"
+  },
+  "instructions": [
+    {
+      "name": "cancel_offer",
+      "discriminator": [92, 203, 223, 40, 92, 89, 53, 119],
+      "accounts": [
+        {
+          "name": "config",
+          "writable": true
+        },
+        {
+          "name": "token_config",
+          "writable": true
+        },
+        {
+          "name": "offer",
+          "writable": true
+        },
+        {
+          "name": "sender",
+          "writable": true,
+          "signer": true
+        }
+      ],
+      "args": [
+        {
+          "name": "offer_id",
+          "type": "u64"
+        }
+      ]
+    },
+    {
+      "name": "cancel_order",
+      "discriminator": [95, 129, 237, 240, 8, 49, 223, 132],
+      "accounts": [
+        {
+          "name": "config",
+          "writable": true
+        },
+        {
+          "name": "token_config",
+          "writable": true
+        },
+        {
+          "name": "offer",
+          "writable": true
+        },
+        {
+          "name": "order",
+          "writable": true
+        },
+        {
+          "name": "sender",
+          "writable": true,
+          "signer": true
+        }
+      ],
+      "args": [
+        {
+          "name": "order_id",
+          "type": "u64"
+        }
+      ]
+    },
+    {
+      "name": "claim_unsettled_order",
+      "discriminator": [73, 181, 4, 63, 148, 186, 0, 179],
+      "accounts": [
+        {
+          "name": "config",
+          "writable": true
+        },
+        {
+          "name": "token_config",
+          "writable": true
+        },
+        {
+          "name": "offer",
+          "writable": true
+        },
+        {
+          "name": "order",
+          "writable": true
+        },
+        {
+          "name": "sender",
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "clock"
+        }
+      ],
+      "args": [
+        {
+          "name": "order_id",
+          "type": "u64"
+        }
+      ]
+    },
+    {
+      "name": "create_config",
+      "discriminator": [201, 207, 243, 114, 75, 111, 47, 189],
+      "accounts": [
+        {
+          "name": "config",
+          "writable": true
+        },
+        {
+          "name": "sender",
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "system_program"
+        }
+      ],
+      "args": [
+        {
+          "name": "fee_wallet",
+          "type": "pubkey"
+        },
+        {
+          "name": "fee_settle",
+          "type": "u8"
+        },
+        {
+          "name": "fee_cancel",
+          "type": "u8"
+        },
+        {
+          "name": "ref_reward",
+          "type": "u8"
+        },
+        {
+          "name": "xp_reward",
+          "type": "u8"
+        }
+      ]
+    },
+    {
+      "name": "create_offer",
+      "discriminator": [237, 233, 192, 168, 248, 7, 249, 241],
+      "accounts": [
+        {
+          "name": "config",
+          "writable": true
+        },
+        {
+          "name": "token_config",
+          "writable": true
+        },
+        {
+          "name": "offer",
+          "writable": true
+        },
+        {
+          "name": "sender",
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "system_program"
+        }
+      ],
+      "args": [
+        {
+          "name": "token_id",
+          "type": "u64"
+        },
+        {
+          "name": "price_per_token",
+          "type": "u64"
+        },
+        {
+          "name": "amount",
+          "type": "u64"
+        },
+        {
+          "name": "offer_type",
+          "type": {
+            "defined": {
+              "name": "OfferType"
+            }
+          }
+        },
+        {
+          "name": "fill_type",
+          "type": {
+            "defined": {
+              "name": "OfferFillType"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "create_order",
+      "discriminator": [141, 54, 37, 207, 237, 210, 250, 215],
+      "accounts": [
+        {
+          "name": "config",
+          "writable": true
+        },
+        {
+          "name": "token_config",
+          "writable": true
+        },
+        {
+          "name": "offer",
+          "writable": true
+        },
+        {
+          "name": "order",
+          "writable": true
+        },
+        {
+          "name": "system_program"
+        },
+        {
+          "name": "sender",
+          "writable": true,
+          "signer": true
+        }
+      ],
+      "args": [
+        {
+          "name": "offer_id",
+          "type": "u64"
+        },
+        {
+          "name": "amount",
+          "type": "u64"
+        }
+      ]
+    },
+    {
+      "name": "create_token_config",
+      "discriminator": [46, 100, 190, 101, 206, 230, 112, 68],
+      "accounts": [
+        {
+          "name": "config",
+          "writable": true
+        },
+        {
+          "name": "token_config",
+          "writable": true
+        },
+        {
+          "name": "sender",
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "system_program"
+        }
+      ],
+      "args": [
+        {
+          "name": "token_name",
+          "type": "string"
+        },
+        {
+          "name": "token_logo",
+          "type": "string"
+        },
+        {
+          "name": "token_symbol",
+          "type": "string"
+        },
+        {
+          "name": "website",
+          "type": {
+            "option": "string"
+          }
+        },
+        {
+          "name": "twitter",
+          "type": {
+            "option": "string"
+          }
+        }
+      ]
+    },
+    {
+      "name": "create_user",
+      "discriminator": [108, 227, 130, 130, 252, 109, 75, 218],
+      "accounts": [
+        {
+          "name": "config",
+          "writable": true
+        },
+        {
+          "name": "user",
+          "writable": true
+        },
+        {
+          "name": "sender",
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "system_program"
+        }
+      ],
+      "args": [
+        {
+          "name": "username",
+          "type": "string"
+        },
+        {
+          "name": "avatar",
+          "type": "string"
+        },
+        {
+          "name": "ref_by",
+          "type": {
+            "option": "pubkey"
+          }
+        }
+      ]
+    },
+    {
+      "name": "settle_order",
+      "discriminator": [80, 74, 204, 34, 12, 183, 66, 66],
+      "accounts": [
+        {
+          "name": "config",
+          "writable": true
+        },
+        {
+          "name": "token_config",
+          "writable": true
+        },
+        {
+          "name": "offer",
+          "writable": true
+        },
+        {
+          "name": "order",
+          "writable": true
+        },
+        {
+          "name": "sender",
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "clock"
+        },
+        {
+          "name": "mint_account",
+          "writable": true
+        },
+        {
+          "name": "recipient"
+        },
+        {
+          "name": "sender_token_account",
+          "writable": true
+        },
+        {
+          "name": "recipient_token_account",
+          "writable": true
+        },
+        {
+          "name": "token_program"
+        },
+        {
+          "name": "associated_token_program"
+        },
+        {
+          "name": "system_program"
+        }
+      ],
+      "args": [
+        {
+          "name": "order_id",
+          "type": "u64"
+        }
+      ]
+    },
+    {
+      "name": "update_config",
+      "discriminator": [29, 158, 252, 191, 10, 83, 219, 99],
+      "accounts": [
+        {
+          "name": "config",
+          "writable": true
+        },
+        {
+          "name": "sender",
+          "writable": true,
+          "signer": true
+        }
+      ],
+      "args": [
+        {
+          "name": "fee_wallet",
+          "type": {
+            "option": "pubkey"
+          }
+        },
+        {
+          "name": "fee_settle",
+          "type": {
+            "option": "u8"
+          }
+        },
+        {
+          "name": "fee_cancel",
+          "type": {
+            "option": "u8"
+          }
+        },
+        {
+          "name": "ref_reward",
+          "type": {
+            "option": "u8"
+          }
+        },
+        {
+          "name": "xp_reward",
+          "type": {
+            "option": "u8"
+          }
+        }
+      ]
+    },
+    {
+      "name": "update_token_config",
+      "discriminator": [231, 122, 181, 79, 255, 79, 144, 167],
+      "accounts": [
+        {
+          "name": "config",
+          "writable": true
+        },
+        {
+          "name": "token_config",
+          "writable": true
+        },
+        {
+          "name": "sender",
+          "writable": true,
+          "signer": true
+        }
+      ],
+      "args": [
+        {
+          "name": "token_id",
+          "type": "u64"
+        },
+        {
+          "name": "token_name",
+          "type": {
+            "option": "string"
+          }
+        },
+        {
+          "name": "token_logo",
+          "type": {
+            "option": "string"
+          }
+        },
+        {
+          "name": "token_symbol",
+          "type": {
+            "option": "string"
+          }
+        },
+        {
+          "name": "settle_duration",
+          "type": {
+            "option": "i64"
+          }
+        },
+        {
+          "name": "token_status",
+          "type": {
+            "option": {
+              "defined": {
+                "name": "TokenStatus"
+              }
+            }
+          }
+        },
+        {
+          "name": "program_id",
+          "type": {
+            "option": "pubkey"
+          }
+        },
+        {
+          "name": "website",
+          "type": {
+            "option": "string"
+          }
+        },
+        {
+          "name": "twitter",
+          "type": {
+            "option": "string"
+          }
+        }
+      ]
+    },
+    {
+      "name": "update_user",
+      "discriminator": [9, 2, 160, 169, 118, 12, 207, 84],
+      "accounts": [
+        {
+          "name": "config",
+          "writable": true
+        },
+        {
+          "name": "user",
+          "writable": true
+        },
+        {
+          "name": "sender",
+          "writable": true,
+          "signer": true
+        }
+      ],
+      "args": [
+        {
+          "name": "username",
+          "type": {
+            "option": "string"
+          }
+        },
+        {
+          "name": "avatar",
+          "type": {
+            "option": "string"
+          }
+        },
+        {
+          "name": "discord_id",
+          "type": {
+            "option": "u64"
+          }
+        },
+        {
+          "name": "discord_name",
+          "type": {
+            "option": "string"
+          }
+        }
+      ]
+    }
+  ],
+  "accounts": [
+    {
+      "name": "Config",
+      "discriminator": [155, 12, 170, 224, 30, 250, 204, 130]
+    },
+    {
+      "name": "Offer",
+      "discriminator": [215, 88, 60, 71, 170, 162, 73, 229]
+    },
+    {
+      "name": "Order",
+      "discriminator": [134, 173, 223, 185, 77, 86, 28, 51]
+    },
+    {
+      "name": "TokenConfig",
+      "discriminator": [92, 73, 255, 43, 107, 51, 117, 101]
+    },
+    {
+      "name": "User",
+      "discriminator": [159, 117, 95, 227, 239, 151, 58, 236]
+    }
+  ],
+  "errors": [
+    {
+      "code": 6000,
+      "name": "FeePercentTooHigh",
+      "msg": "Percentage must be less than 100"
+    },
+    {
+      "code": 6001,
+      "name": "SettleDurationTooShort",
+      "msg": "Settle duration must be greater than 1 day"
+    },
+    {
+      "code": 6002,
+      "name": "TokenStatusInvalid",
+      "msg": "Token status is invalid"
+    },
+    {
+      "code": 6003,
+      "name": "TokenProgramIdNotFound",
+      "msg": "Token program id not found"
+    },
+    {
+      "code": 6004,
+      "name": "TokenStatusEnded",
+      "msg": "Token is ended"
+    },
+    {
+      "code": 6005,
+      "name": "TokenProgramIdAlreadyExist",
+      "msg": "Token program id is already added"
+    },
+    {
+      "code": 6006,
+      "name": "SettleDurationNotFound",
+      "msg": "Settle duration not found"
+    },
+    {
+      "code": 6007,
+      "name": "MintAccountNotProvided",
+      "msg": "Mint Account is not provided"
+    },
+    {
+      "code": 6008,
+      "name": "OfferTokenNotInitialized",
+      "msg": "Offer token failed to initalize as it is not provided"
+    },
+    {
+      "code": 6009,
+      "name": "OwnerTokenNotInitialized",
+      "msg": "Offer token not initialized"
+    },
+    {
+      "code": 6010,
+      "name": "TokenProgramMissing",
+      "msg": "Token program is missing"
+    },
+    {
+      "code": 6011,
+      "name": "RecepientNotFound",
+      "msg": "Recepient not found"
+    },
+    {
+      "code": 6012,
+      "name": "SenderErr",
+      "msg": "Sender not found"
+    },
+    {
+      "code": 6013,
+      "name": "RecepientErr",
+      "msg": "Recepient not found"
+    },
+    {
+      "code": 6014,
+      "name": "Error",
+      "msg": "Error found"
+    }
+  ],
+  "types": [
+    {
+      "name": "Config",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "fee_wallet",
+            "type": "pubkey"
+          },
+          {
+            "name": "fee_settle",
+            "type": "u8"
+          },
+          {
+            "name": "fee_cancel",
+            "type": "u8"
+          },
+          {
+            "name": "ref_reward",
+            "type": "u8"
+          },
+          {
+            "name": "xp_reward",
+            "type": "u8"
+          },
+          {
+            "name": "last_token_id",
+            "type": "u64"
+          },
+          {
+            "name": "last_offer_id",
+            "type": "u64"
+          },
+          {
+            "name": "sender",
+            "type": "pubkey"
+          },
+          {
+            "name": "bump",
+            "type": "u8"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Offer",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "id",
+            "type": "u64"
+          },
+          {
+            "name": "config",
+            "type": "pubkey"
+          },
+          {
+            "name": "token_config",
+            "type": "pubkey"
+          },
+          {
+            "name": "token_config_id",
+            "type": "u64"
+          },
+          {
+            "name": "price_per_token",
+            "type": "u64"
+          },
+          {
+            "name": "amount",
+            "type": "u64"
+          },
+          {
+            "name": "filled_amount",
+            "type": "u64"
+          },
+          {
+            "name": "offer_type",
+            "type": {
+              "defined": {
+                "name": "OfferType"
+              }
+            }
+          },
+          {
+            "name": "fill_type",
+            "type": {
+              "defined": {
+                "name": "OfferFillType"
+              }
+            }
+          },
+          {
+            "name": "status",
+            "type": {
+              "defined": {
+                "name": "OfferStatus"
+              }
+            }
+          },
+          {
+            "name": "created_at",
+            "type": "i64"
+          },
+          {
+            "name": "ex_token",
+            "type": "pubkey"
+          },
+          {
+            "name": "recipient_token",
+            "type": "pubkey"
+          },
+          {
+            "name": "order_count",
+            "type": "u64"
+          },
+          {
+            "name": "settled_order_count",
+            "type": "u64"
+          },
+          {
+            "name": "sender",
+            "type": "pubkey"
+          },
+          {
+            "name": "bump",
+            "type": "u8"
+          }
+        ]
+      }
+    },
+    {
+      "name": "OfferFillType",
+      "type": {
+        "kind": "enum",
+        "variants": [
+          {
+            "name": "Partial"
+          },
+          {
+            "name": "Single"
+          }
+        ]
+      }
+    },
+    {
+      "name": "OfferStatus",
+      "type": {
+        "kind": "enum",
+        "variants": [
+          {
+            "name": "Open"
+          },
+          {
+            "name": "Settled"
+          },
+          {
+            "name": "Cancelled"
+          }
+        ]
+      }
+    },
+    {
+      "name": "OfferType",
+      "type": {
+        "kind": "enum",
+        "variants": [
+          {
+            "name": "Buy"
+          },
+          {
+            "name": "Sell"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Order",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "id",
+            "type": "u64"
+          },
+          {
+            "name": "config",
+            "type": "pubkey"
+          },
+          {
+            "name": "token_config",
+            "type": "pubkey"
+          },
+          {
+            "name": "token_config_id",
+            "type": "u64"
+          },
+          {
+            "name": "offer",
+            "type": "pubkey"
+          },
+          {
+            "name": "offer_id",
+            "type": "u64"
+          },
+          {
+            "name": "price_per_token",
+            "type": "u64"
+          },
+          {
+            "name": "amount",
+            "type": "u64"
+          },
+          {
+            "name": "order_type",
+            "type": {
+              "defined": {
+                "name": "OrderType"
+              }
+            }
+          },
+          {
+            "name": "status",
+            "type": {
+              "defined": {
+                "name": "OrderStatus"
+              }
+            }
+          },
+          {
+            "name": "ex_token",
+            "type": "pubkey"
+          },
+          {
+            "name": "recipient_token",
+            "type": "pubkey"
+          },
+          {
+            "name": "created_at",
+            "type": "i64"
+          },
+          {
+            "name": "sender",
+            "type": "pubkey"
+          },
+          {
+            "name": "bump",
+            "type": "u8"
+          }
+        ]
+      }
+    },
+    {
+      "name": "OrderStatus",
+      "type": {
+        "kind": "enum",
+        "variants": [
+          {
+            "name": "Pending"
+          },
+          {
+            "name": "Cancelled"
+          },
+          {
+            "name": "Completed"
+          }
+        ]
+      }
+    },
+    {
+      "name": "OrderType",
+      "type": {
+        "kind": "enum",
+        "variants": [
+          {
+            "name": "Buy"
+          },
+          {
+            "name": "Sell"
+          }
+        ]
+      }
+    },
+    {
+      "name": "TokenConfig",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "id",
+            "type": "u64"
+          },
+          {
+            "name": "token_name",
+            "type": "string"
+          },
+          {
+            "name": "token_symbol",
+            "type": "string"
+          },
+          {
+            "name": "token_logo",
+            "type": "string"
+          },
+          {
+            "name": "settle_starts",
+            "type": {
+              "option": "i64"
+            }
+          },
+          {
+            "name": "settle_duration",
+            "type": {
+              "option": "i64"
+            }
+          },
+          {
+            "name": "token_status",
+            "type": {
+              "defined": {
+                "name": "TokenStatus"
+              }
+            }
+          },
+          {
+            "name": "mint_id",
+            "type": "pubkey"
+          },
+          {
+            "name": "website",
+            "type": {
+              "option": "string"
+            }
+          },
+          {
+            "name": "twitter",
+            "type": {
+              "option": "string"
+            }
+          },
+          {
+            "name": "sender",
+            "type": "pubkey"
+          },
+          {
+            "name": "bump",
+            "type": "u8"
+          }
+        ]
+      }
+    },
+    {
+      "name": "TokenStatus",
+      "type": {
+        "kind": "enum",
+        "variants": [
+          {
+            "name": "Active"
+          },
+          {
+            "name": "Settle"
+          },
+          {
+            "name": "Ended"
+          }
+        ]
+      }
+    },
+    {
+      "name": "User",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "id",
+            "type": "u64"
+          },
+          {
+            "name": "username",
+            "type": "string"
+          },
+          {
+            "name": "avatar",
+            "type": "string"
+          },
+          {
+            "name": "discord_name",
+            "type": {
+              "option": "string"
+            }
+          },
+          {
+            "name": "discord_id",
+            "type": {
+              "option": "u64"
+            }
+          },
+          {
+            "name": "xp",
+            "type": "u64"
+          },
+          {
+            "name": "ref_by",
+            "type": {
+              "option": "pubkey"
+            }
+          },
+          {
+            "name": "sender",
+            "type": "pubkey"
+          },
+          {
+            "name": "bump",
+            "type": "u8"
+          }
+        ]
+      }
+    }
+  ]
+}

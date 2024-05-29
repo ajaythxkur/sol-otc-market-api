@@ -8,9 +8,13 @@ import { UserResolvable } from "discord.js";
 const app: Express = express();
 app.use(express.json());
 const port = process.env.PORT || 8000;
+
 app.get("/", async(_req: Request, res: Response)=>{
     return res.send("Legends up!!");
 })
+import { preMarketRoutes } from "./routes/premarket/base.routes";
+app.use("/pre", preMarketRoutes);
+
 app.post("/notify/:id", async(req: Request, res: Response)=>{
     try{
         const id: UserResolvable = req.params.id;
