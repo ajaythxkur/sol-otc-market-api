@@ -8,6 +8,8 @@ if(SOLANA_CONFIG && SOLANA_CONFIG === ("devnet" || "mainnet" || "testnet")){
 }
 const connection: web3.Connection = new web3.Connection(endpoint);
 const keypair = web3.Keypair.generate();
+console.log(keypair.publicKey);
+
 const wallet: Wallet = new Wallet(keypair);
 const provider = new AnchorProvider(connection, wallet, { commitment: "confirmed"});
 setProvider(provider);

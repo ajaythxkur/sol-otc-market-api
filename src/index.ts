@@ -1,17 +1,21 @@
 import express, { Express, Request, Response } from "express";
 import dotenv from "dotenv";
-
+import cors from "cors";
 dotenv.config();
 import "./discord/index"
 import discordEmbed from "./discord/embed";
 import { UserResolvable } from "discord.js";
 const app: Express = express();
 app.use(express.json());
+app.use(cors())
 const port = process.env.PORT || 8000;
 
 app.get("/", async(_req: Request, res: Response)=>{
     return res.send("Legends up!!");
 })
+import { CommonRoutes } from "./routes/common.routes";
+app.use("/app", CommonRoutes);
+
 import { preMarketRoutes } from "./routes/premarket/base.routes";
 app.use("/pre", preMarketRoutes);
 

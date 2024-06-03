@@ -5,7 +5,7 @@ import _ from "lodash";
 import { web3 } from "@coral-xyz/anchor";
 import BN from "bn.js"
 import * as bs58 from "bs58";
-export const TOKEN_CONFIG_SEED_PREFIX = "token";
+export const TOKEN_CONFIG_SEED_PREFIX = "token_config";
 export const createTokenConfigPda = (id: number) => {
     const [pda, _bump] = web3.PublicKey.findProgramAddressSync(
         [Buffer.from(TOKEN_CONFIG_SEED_PREFIX), configPda.toBuffer(), new BN(id).toArrayLike(Buffer, "le", 8)],
@@ -16,7 +16,15 @@ export const createTokenConfigPda = (id: number) => {
 const getTokenConfigs = async (req: Request, res: Response) => {
     try {
         const { status } = req.query;
-        const filters = [];
+        const filters = [
+            {
+
+            memcmp: {
+                offset: 8 + 8,
+                bytes: bs58.encode(Buffer.from("The"))
+            }
+        }
+    ];
         if(status){
 
         }
@@ -26,7 +34,7 @@ const getTokenConfigs = async (req: Request, res: Response) => {
         //         bytes: bs58.encode()
         //     }
         // })
-        const tokenConfig = await program.account.tokenConfig.all();
+        const tokenConfig = await program.account.tokenConfig.all(filters);
         const pickedTokenConfig = _.map(tokenConfig, (token) => {
             let settleEnds = null;
             if (token.account.settleStarts && token.account.settleDuration) {
@@ -34,15 +42,15 @@ const getTokenConfigs = async (req: Request, res: Response) => {
             }
             return {
                 publicKey: token.publicKey,
-                tokenName: token.account.tokenName,
-                tokenLogo: token.account.tokenLogo,
-                tokenSymbol: token.account.tokenSymbol,
+                name: token.account.name,
+                logo: token.account.logo,
+                symbol: token.account.symbol,
                 settleStarts: token.account.settleStarts,
                 settleDuration: token.account.settleDuration,
                 settleEnds,
                 website: token.account.website,
                 twitter: token.account.twitter,
-                tokenStatus: token.account.tokenStatus
+                tokenStatus: token.account.status
             }
         })
         return res.status(200).json({ data: pickedTokenConfig })
@@ -59,9 +67,9 @@ const getTokenConfig = async (req: Request, res: Response) => {
             settleEnds = Number(tokenConfig.settleStarts) + (Number(tokenConfig.settleDuration) * 1000);
         }
         const pickedTokenConfig = {
-            tokenName: tokenConfig.tokenName,
-            tokenLogo: tokenConfig.tokenLogo,
-            tokenSymbol: tokenConfig.tokenSymbol,
+            name: tokenConfig.name,
+            logo: tokenConfig.logo,
+            symbol: tokenConfig.symbol,
             settleStarts: tokenConfig.settleStarts,
             settleDuration: tokenConfig.settleDuration,
             settleEnds,

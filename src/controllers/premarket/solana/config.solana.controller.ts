@@ -11,8 +11,12 @@ export const configPda = pda;
 const getConfig = async(_req: Request, res: Response) => {
     try {
         const config = await program.account.config.fetch(configPda);
-        const pickedConfig = _.pick(config, ["feeSettle", "feeCancel", "xpReward", "refReward"]);
-        return res.status(200).json({ data: pickedConfig})
+        const pickedConfig = _.pick(config, ["feeSettle", "feeCancel", "refBonus"]);
+        return res.status(200).json({ data: {
+            feeSettle: Number(pickedConfig.feeSettle),
+            feeCancel: Number(pickedConfig.feeCancel),
+            refBonus: Number(pickedConfig.refBonus),
+        }})
     } catch (error: any) {
         return res.status(500).json({ error: error.message })
     }

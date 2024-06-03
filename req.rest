@@ -14,6 +14,9 @@ Content-Type: application/json
 }
 
 ###
+GET {{host}}/app/networks
+
+###
 GET {{host}}/pre/solana/config
 
 ###
