@@ -10,9 +10,13 @@ export const client = new Client({
 });
 
 (async () => {
-    await client.login(process.env.DISCORD_BOT_TOKEN);
-    client.on("ready", async(c)=>{
-        console.log(`[discord]: ${c.user.tag} is ready!!`);
-    })
+    try {
+        await client.login(process.env.DISCORD_BOT_TOKEN);
+        client.on("ready", async (c) => {
+            console.log(`[discord]: ${c.user.tag} is ready!!`);
+        })
+    } catch (err: any) {
+        console.log(`[discord]: Error `, err.message)
+    }
 })();
 import "./embed"

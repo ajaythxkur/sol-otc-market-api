@@ -9,5 +9,5 @@ router.get("/config", configSolanaController.getConfig);
 router.get("/token-config", tokenconfigSolanaController.getTokenConfigs);
 router.get("/token-config/:publicKey", tokenconfigSolanaController.getTokenConfig);
 router.get("/ex-token", extokenSolanaController.getExToken);
-
+router.get("/prices", extokenSolanaController.getPrice);
 export const solanaRoutes = router;

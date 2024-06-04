@@ -9,7 +9,7 @@ const app: Express = express();
 app.use(express.json());
 app.use(cors())
 const port = process.env.PORT || 8000;
-
+import "./scheduler/price";
 app.get("/", async(_req: Request, res: Response)=>{
     return res.send("Legends up!!");
 })
