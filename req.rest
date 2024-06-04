@@ -29,4 +29,5 @@ GET {{host}}/pre/solana/token-config/5CrJE5YZSUCAsGt1HcJVpDEZUY8BDRF5yGAa18eD7nk
 GET {{host}}/pre/solana/ex-token
 
 ###
+
 GET {{host}}/pre/solana/prices
