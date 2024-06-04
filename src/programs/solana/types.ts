@@ -5,7 +5,7 @@
  * IDL can be found at `target/idl/trading_engine.json`.
  */
 export type TradingEngine = {
-  "address": "7yLvKp7HfX9uwtDrZckuit3eJZok49mbAy9uzfik8rbY",
+  "address": "JDBWDYaNGFFNDTUbFycAAzpqoSeDJNnecqctoAGqB8M6",
   "metadata": {
     "name": "tradingEngine",
     "version": "0.1.0",
@@ -13,6 +13,140 @@ export type TradingEngine = {
     "description": "Created with Anchor"
   },
   "instructions": [
+    {
+      "name": "claimByOffer",
+      "discriminator": [
+        102,
+        253,
+        235,
+        130,
+        45,
+        76,
+        168,
+        157
+      ],
+      "accounts": [
+        {
+          "name": "config",
+          "writable": true
+        },
+        {
+          "name": "tokenConfig",
+          "writable": true
+        },
+        {
+          "name": "clock"
+        },
+        {
+          "name": "offer",
+          "writable": true
+        },
+        {
+          "name": "order",
+          "writable": true
+        },
+        {
+          "name": "authority",
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "mint"
+        },
+        {
+          "name": "feeTokenAccount",
+          "writable": true
+        },
+        {
+          "name": "depositTokenAccount",
+          "writable": true
+        },
+        {
+          "name": "escrowTokenAccount",
+          "writable": true
+        },
+        {
+          "name": "orderEscrowTokenAccount",
+          "writable": true
+        },
+        {
+          "name": "tokenProgram"
+        }
+      ],
+      "args": [
+        {
+          "name": "orderId",
+          "type": "u64"
+        }
+      ]
+    },
+    {
+      "name": "claimByOrder",
+      "discriminator": [
+        61,
+        21,
+        215,
+        158,
+        204,
+        217,
+        21,
+        226
+      ],
+      "accounts": [
+        {
+          "name": "config",
+          "writable": true
+        },
+        {
+          "name": "tokenConfig",
+          "writable": true
+        },
+        {
+          "name": "clock"
+        },
+        {
+          "name": "offer",
+          "writable": true
+        },
+        {
+          "name": "order",
+          "writable": true
+        },
+        {
+          "name": "authority",
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "mint"
+        },
+        {
+          "name": "feeTokenAccount",
+          "writable": true
+        },
+        {
+          "name": "depositTokenAccount",
+          "writable": true
+        },
+        {
+          "name": "escrowTokenAccount",
+          "writable": true
+        },
+        {
+          "name": "offerEscrowTokenAccount",
+          "writable": true
+        },
+        {
+          "name": "tokenProgram"
+        }
+      ],
+      "args": [
+        {
+          "name": "orderId",
+          "type": "u64"
+        }
+      ]
+    },
     {
       "name": "createConfig",
       "discriminator": [
@@ -138,6 +272,74 @@ export type TradingEngine = {
               "name": "fillType"
             }
           }
+        },
+        {
+          "name": "markPrice",
+          "type": "f32"
+        }
+      ]
+    },
+    {
+      "name": "createOrder",
+      "discriminator": [
+        141,
+        54,
+        37,
+        207,
+        237,
+        210,
+        250,
+        215
+      ],
+      "accounts": [
+        {
+          "name": "config",
+          "writable": true
+        },
+        {
+          "name": "tokenConfig",
+          "writable": true
+        },
+        {
+          "name": "offer",
+          "writable": true
+        },
+        {
+          "name": "order",
+          "writable": true
+        },
+        {
+          "name": "authority",
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "systemProgram"
+        },
+        {
+          "name": "mint"
+        },
+        {
+          "name": "depositTokenAccount",
+          "writable": true
+        },
+        {
+          "name": "escrowTokenAccount",
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "tokenProgram"
+        }
+      ],
+      "args": [
+        {
+          "name": "offerId",
+          "type": "u64"
+        },
+        {
+          "name": "amount",
+          "type": "u64"
         }
       ]
     },
@@ -199,16 +401,16 @@ export type TradingEngine = {
       ]
     },
     {
-      "name": "fillOffer",
+      "name": "revokeOffer",
       "discriminator": [
+        248,
+        93,
         83,
-        15,
-        200,
-        85,
-        160,
-        80,
-        164,
-        61
+        25,
+        45,
+        66,
+        150,
+        134
       ],
       "accounts": [
         {
@@ -224,11 +426,11 @@ export type TradingEngine = {
           "writable": true
         },
         {
-          "name": "newOffer",
-          "writable": true
+          "name": "mint"
         },
         {
-          "name": "mint"
+          "name": "feeTokenAccount",
+          "writable": true
         },
         {
           "name": "depositTokenAccount",
@@ -236,8 +438,7 @@ export type TradingEngine = {
         },
         {
           "name": "escrowTokenAccount",
-          "writable": true,
-          "signer": true
+          "writable": true
         },
         {
           "name": "tokenProgram"
@@ -246,21 +447,232 @@ export type TradingEngine = {
           "name": "authority",
           "writable": true,
           "signer": true
-        },
-        {
-          "name": "systemProgram"
-        },
-        {
-          "name": "clock"
         }
       ],
       "args": [
         {
           "name": "offerId",
           "type": "u64"
+        }
+      ]
+    },
+    {
+      "name": "revokeOrder",
+      "discriminator": [
+        171,
+        238,
+        34,
+        107,
+        234,
+        169,
+        250,
+        111
+      ],
+      "accounts": [
+        {
+          "name": "config",
+          "writable": true
         },
         {
-          "name": "amount",
+          "name": "tokenConfig",
+          "writable": true
+        },
+        {
+          "name": "offer",
+          "writable": true
+        },
+        {
+          "name": "order",
+          "writable": true
+        },
+        {
+          "name": "authority",
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "mint"
+        },
+        {
+          "name": "feeTokenAccount",
+          "writable": true
+        },
+        {
+          "name": "depositTokenAccount",
+          "writable": true
+        },
+        {
+          "name": "escrowTokenAccount",
+          "writable": true
+        },
+        {
+          "name": "tokenProgram"
+        }
+      ],
+      "args": [
+        {
+          "name": "orderId",
+          "type": "u64"
+        }
+      ]
+    },
+    {
+      "name": "settleByOffer",
+      "discriminator": [
+        176,
+        103,
+        130,
+        97,
+        34,
+        36,
+        244,
+        42
+      ],
+      "accounts": [
+        {
+          "name": "config",
+          "writable": true
+        },
+        {
+          "name": "tokenConfig",
+          "writable": true
+        },
+        {
+          "name": "offer",
+          "writable": true
+        },
+        {
+          "name": "order",
+          "writable": true
+        },
+        {
+          "name": "authority",
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "tokenMint"
+        },
+        {
+          "name": "mint"
+        },
+        {
+          "name": "feeTokenAccount",
+          "writable": true
+        },
+        {
+          "name": "depositTokenAccount",
+          "writable": true
+        },
+        {
+          "name": "escrowTokenAccount",
+          "writable": true
+        },
+        {
+          "name": "orderDepositTokenAccount",
+          "writable": true
+        },
+        {
+          "name": "orderEscrowTokenAccount",
+          "writable": true
+        },
+        {
+          "name": "configWithdrawTokenAccount",
+          "writable": true
+        },
+        {
+          "name": "configDepositTokenAccount",
+          "writable": true
+        },
+        {
+          "name": "tokenProgram"
+        }
+      ],
+      "args": [
+        {
+          "name": "orderId",
+          "type": "u64"
+        }
+      ]
+    },
+    {
+      "name": "settleByOrder",
+      "discriminator": [
+        141,
+        238,
+        13,
+        182,
+        78,
+        43,
+        166,
+        168
+      ],
+      "accounts": [
+        {
+          "name": "config",
+          "writable": true
+        },
+        {
+          "name": "tokenConfig",
+          "writable": true
+        },
+        {
+          "name": "clock"
+        },
+        {
+          "name": "offer",
+          "writable": true
+        },
+        {
+          "name": "order",
+          "writable": true
+        },
+        {
+          "name": "authority",
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "tokenMint"
+        },
+        {
+          "name": "mint"
+        },
+        {
+          "name": "feeTokenAccount",
+          "writable": true
+        },
+        {
+          "name": "depositTokenAccount",
+          "writable": true
+        },
+        {
+          "name": "escrowTokenAccount",
+          "writable": true
+        },
+        {
+          "name": "offerDepositTokenAccount",
+          "writable": true
+        },
+        {
+          "name": "offerEscrowTokenAccount",
+          "writable": true
+        },
+        {
+          "name": "configWithdrawTokenAccount",
+          "writable": true
+        },
+        {
+          "name": "configDepositTokenAccount",
+          "writable": true
+        },
+        {
+          "name": "tokenProgram"
+        }
+      ],
+      "args": [
+        {
+          "name": "orderId",
           "type": "u64"
         }
       ]
@@ -433,6 +845,19 @@ export type TradingEngine = {
       ]
     },
     {
+      "name": "order",
+      "discriminator": [
+        134,
+        173,
+        223,
+        185,
+        77,
+        86,
+        28,
+        51
+      ]
+    },
+    {
       "name": "tokenConfig",
       "discriminator": [
         92,
@@ -496,6 +921,16 @@ export type TradingEngine = {
       "code": 6009,
       "name": "tokenConfigMismatch",
       "msg": "Token and config mismatch"
+    },
+    {
+      "code": 6010,
+      "name": "invalidAmount",
+      "msg": "Amount must be greater than zero"
+    },
+    {
+      "code": 6011,
+      "name": "err",
+      "msg": "err"
     }
   ],
   "types": [
@@ -587,6 +1022,10 @@ export type TradingEngine = {
             "type": "u64"
           },
           {
+            "name": "markPrice",
+            "type": "f32"
+          },
+          {
             "name": "pricePerToken",
             "type": "u64"
           },
@@ -603,11 +1042,15 @@ export type TradingEngine = {
             "type": "pubkey"
           },
           {
-            "name": "offerAssociated",
+            "name": "escrowTokenAccount",
             "type": "pubkey"
           },
           {
-            "name": "offerAssociatedId",
+            "name": "orderCount",
+            "type": "u64"
+          },
+          {
+            "name": "settleCount",
             "type": "u64"
           },
           {
@@ -635,8 +1078,13 @@ export type TradingEngine = {
             }
           },
           {
-            "name": "escrowTokenAccount",
-            "type": "pubkey"
+            "name": "txhash",
+            "type": {
+              "array": [
+                "u8",
+                32
+              ]
+            }
           }
         ]
       }
@@ -660,6 +1108,120 @@ export type TradingEngine = {
     },
     {
       "name": "offerType",
+      "type": {
+        "kind": "enum",
+        "variants": [
+          {
+            "name": "buy"
+          },
+          {
+            "name": "sell"
+          }
+        ]
+      }
+    },
+    {
+      "name": "order",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "bump",
+            "type": "u8"
+          },
+          {
+            "name": "authority",
+            "type": "pubkey"
+          },
+          {
+            "name": "config",
+            "type": "pubkey"
+          },
+          {
+            "name": "tokenConfig",
+            "type": "pubkey"
+          },
+          {
+            "name": "tokenId",
+            "type": "u64"
+          },
+          {
+            "name": "offer",
+            "type": "pubkey"
+          },
+          {
+            "name": "offerId",
+            "type": "u64"
+          },
+          {
+            "name": "createdAt",
+            "type": "i64"
+          },
+          {
+            "name": "id",
+            "type": "u64"
+          },
+          {
+            "name": "amount",
+            "type": "u64"
+          },
+          {
+            "name": "escrowTokenAccount",
+            "type": "pubkey"
+          },
+          {
+            "name": "orderType",
+            "type": {
+              "defined": {
+                "name": "orderType"
+              }
+            }
+          },
+          {
+            "name": "status",
+            "type": {
+              "defined": {
+                "name": "orderStatus"
+              }
+            }
+          },
+          {
+            "name": "txhash",
+            "type": {
+              "array": [
+                "u8",
+                32
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "orderStatus",
+      "type": {
+        "kind": "enum",
+        "variants": [
+          {
+            "name": "pending"
+          },
+          {
+            "name": "completed"
+          },
+          {
+            "name": "cancelled"
+          },
+          {
+            "name": "unclaimed"
+          },
+          {
+            "name": "claimed"
+          }
+        ]
+      }
+    },
+    {
+      "name": "orderType",
       "type": {
         "kind": "enum",
         "variants": [
@@ -717,6 +1279,12 @@ export type TradingEngine = {
           },
           {
             "name": "settleDuration",
+            "type": {
+              "option": "i64"
+            }
+          },
+          {
+            "name": "settleEnds",
             "type": {
               "option": "i64"
             }
