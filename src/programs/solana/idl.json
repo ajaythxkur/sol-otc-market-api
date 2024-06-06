@@ -1,23 +1,23 @@
 {
-  "address": "JDBWDYaNGFFNDTUbFycAAzpqoSeDJNnecqctoAGqB8M6",
+  "address": "DxWUvJH4GGhRkZL81rWVoJHyaHTYW8oCPXwdxF9VVkLk",
   "metadata": {
-    "name": "trading_engine",
+    "name": "premarket_solana_contract",
     "version": "0.1.0",
     "spec": "0.1.0",
     "description": "Created with Anchor"
   },
   "instructions": [
     {
-      "name": "claim_by_offer",
+      "name": "cancel_buy_order",
       "discriminator": [
-        102,
-        253,
-        235,
-        130,
-        45,
-        76,
         168,
-        157
+        199,
+        175,
+        242,
+        230,
+        250,
+        27,
+        100
       ],
       "accounts": [
         {
@@ -29,9 +29,6 @@
           "writable": true
         },
         {
-          "name": "clock"
-        },
-        {
           "name": "offer",
           "writable": true
         },
@@ -40,19 +37,14 @@
           "writable": true
         },
         {
-          "name": "authority",
-          "writable": true,
-          "signer": true
+          "name": "ex_token"
         },
         {
-          "name": "mint"
-        },
-        {
-          "name": "fee_token_account",
+          "name": "fee_ata",
           "writable": true
         },
         {
-          "name": "deposit_token_account",
+          "name": "user_ata",
           "writable": true
         },
         {
@@ -60,11 +52,12 @@
           "writable": true
         },
         {
-          "name": "order_escrow_token_account",
-          "writable": true
+          "name": "token_program"
         },
         {
-          "name": "token_program"
+          "name": "authority",
+          "writable": true,
+          "signer": true
         }
       ],
       "args": [
@@ -75,16 +68,132 @@
       ]
     },
     {
-      "name": "claim_by_order",
+      "name": "cancel_offer",
       "discriminator": [
-        61,
-        21,
-        215,
-        158,
-        204,
-        217,
-        21,
-        226
+        92,
+        203,
+        223,
+        40,
+        92,
+        89,
+        53,
+        119
+      ],
+      "accounts": [
+        {
+          "name": "config",
+          "writable": true
+        },
+        {
+          "name": "token_config",
+          "writable": true
+        },
+        {
+          "name": "offer",
+          "writable": true
+        },
+        {
+          "name": "ex_token"
+        },
+        {
+          "name": "fee_ata",
+          "writable": true
+        },
+        {
+          "name": "user_ata",
+          "writable": true
+        },
+        {
+          "name": "escrow_token_account",
+          "writable": true
+        },
+        {
+          "name": "token_program"
+        },
+        {
+          "name": "authority",
+          "writable": true,
+          "signer": true
+        }
+      ],
+      "args": [
+        {
+          "name": "offer_id",
+          "type": "u64"
+        }
+      ]
+    },
+    {
+      "name": "cancel_sell_order",
+      "discriminator": [
+        35,
+        49,
+        106,
+        38,
+        91,
+        127,
+        157,
+        20
+      ],
+      "accounts": [
+        {
+          "name": "config",
+          "writable": true
+        },
+        {
+          "name": "token_config",
+          "writable": true
+        },
+        {
+          "name": "offer",
+          "writable": true
+        },
+        {
+          "name": "order",
+          "writable": true
+        },
+        {
+          "name": "ex_token"
+        },
+        {
+          "name": "fee_ata",
+          "writable": true
+        },
+        {
+          "name": "user_ata",
+          "writable": true
+        },
+        {
+          "name": "escrow_token_account",
+          "writable": true
+        },
+        {
+          "name": "token_program"
+        },
+        {
+          "name": "authority",
+          "writable": true,
+          "signer": true
+        }
+      ],
+      "args": [
+        {
+          "name": "order_id",
+          "type": "u64"
+        }
+      ]
+    },
+    {
+      "name": "claim_order",
+      "discriminator": [
+        164,
+        202,
+        83,
+        197,
+        77,
+        171,
+        96,
+        234
       ],
       "accounts": [
         {
@@ -107,37 +216,101 @@
           "writable": true
         },
         {
-          "name": "authority",
-          "writable": true,
-          "signer": true
+          "name": "ex_token"
         },
         {
-          "name": "mint"
-        },
-        {
-          "name": "fee_token_account",
+          "name": "fee_ata",
           "writable": true
         },
         {
-          "name": "deposit_token_account",
+          "name": "buyer_ata",
           "writable": true
         },
         {
-          "name": "escrow_token_account",
+          "name": "offer_escrow",
           "writable": true
         },
         {
-          "name": "offer_escrow_token_account",
+          "name": "order_escrow",
           "writable": true
         },
         {
           "name": "token_program"
+        },
+        {
+          "name": "authority",
+          "writable": true,
+          "signer": true
         }
       ],
       "args": [
         {
           "name": "order_id",
           "type": "u64"
+        }
+      ]
+    },
+    {
+      "name": "create_buy_order",
+      "discriminator": [
+        182,
+        87,
+        0,
+        160,
+        192,
+        66,
+        151,
+        130
+      ],
+      "accounts": [
+        {
+          "name": "config",
+          "writable": true
+        },
+        {
+          "name": "token_config",
+          "writable": true
+        },
+        {
+          "name": "offer",
+          "writable": true
+        },
+        {
+          "name": "order",
+          "writable": true
+        },
+        {
+          "name": "ex_token"
+        },
+        {
+          "name": "user_ata",
+          "writable": true
+        },
+        {
+          "name": "escrow_token_account",
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "token_program"
+        },
+        {
+          "name": "buyer",
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "system_program"
+        }
+      ],
+      "args": [
+        {
+          "name": "offer_id",
+          "type": "u64"
+        },
+        {
+          "name": "amount",
+          "type": "f64"
         }
       ]
     },
@@ -170,15 +343,11 @@
       "args": [
         {
           "name": "fee_settle",
-          "type": "u64"
+          "type": "f64"
         },
         {
           "name": "fee_cancel",
-          "type": "u64"
-        },
-        {
-          "name": "ref_bonus",
-          "type": "u64"
+          "type": "f64"
         },
         {
           "name": "fee_wallet",
@@ -212,10 +381,10 @@
           "writable": true
         },
         {
-          "name": "mint"
+          "name": "ex_token"
         },
         {
-          "name": "deposit_token_account",
+          "name": "user_ata",
           "writable": true
         },
         {
@@ -233,9 +402,6 @@
         },
         {
           "name": "system_program"
-        },
-        {
-          "name": "clock"
         }
       ],
       "args": [
@@ -245,11 +411,19 @@
         },
         {
           "name": "price_per_token",
-          "type": "u64"
+          "type": "f64"
         },
         {
           "name": "amount",
-          "type": "u64"
+          "type": "f64"
+        },
+        {
+          "name": "mark_price",
+          "type": "f64"
+        },
+        {
+          "name": "is_full_match",
+          "type": "bool"
         },
         {
           "name": "offer_type",
@@ -258,32 +432,20 @@
               "name": "OfferType"
             }
           }
-        },
-        {
-          "name": "fill_type",
-          "type": {
-            "defined": {
-              "name": "FillType"
-            }
-          }
-        },
-        {
-          "name": "mark_price",
-          "type": "f32"
         }
       ]
     },
     {
-      "name": "create_order",
+      "name": "create_sell_order",
       "discriminator": [
-        141,
-        54,
-        37,
-        207,
-        237,
-        210,
-        250,
-        215
+        53,
+        52,
+        255,
+        44,
+        191,
+        74,
+        171,
+        225
       ],
       "accounts": [
         {
@@ -303,18 +465,10 @@
           "writable": true
         },
         {
-          "name": "authority",
-          "writable": true,
-          "signer": true
+          "name": "ex_token"
         },
         {
-          "name": "system_program"
-        },
-        {
-          "name": "mint"
-        },
-        {
-          "name": "deposit_token_account",
+          "name": "user_ata",
           "writable": true
         },
         {
@@ -324,6 +478,14 @@
         },
         {
           "name": "token_program"
+        },
+        {
+          "name": "seller",
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "system_program"
         }
       ],
       "args": [
@@ -333,7 +495,7 @@
         },
         {
           "name": "amount",
-          "type": "u64"
+          "type": "f64"
         }
       ]
     },
@@ -395,211 +557,16 @@
       ]
     },
     {
-      "name": "revoke_offer",
+      "name": "settle_order",
       "discriminator": [
-        248,
-        93,
-        83,
-        25,
-        45,
+        80,
+        74,
+        204,
+        34,
+        12,
+        183,
         66,
-        150,
-        134
-      ],
-      "accounts": [
-        {
-          "name": "config",
-          "writable": true
-        },
-        {
-          "name": "token_config",
-          "writable": true
-        },
-        {
-          "name": "offer",
-          "writable": true
-        },
-        {
-          "name": "mint"
-        },
-        {
-          "name": "fee_token_account",
-          "writable": true
-        },
-        {
-          "name": "deposit_token_account",
-          "writable": true
-        },
-        {
-          "name": "escrow_token_account",
-          "writable": true
-        },
-        {
-          "name": "token_program"
-        },
-        {
-          "name": "authority",
-          "writable": true,
-          "signer": true
-        }
-      ],
-      "args": [
-        {
-          "name": "offer_id",
-          "type": "u64"
-        }
-      ]
-    },
-    {
-      "name": "revoke_order",
-      "discriminator": [
-        171,
-        238,
-        34,
-        107,
-        234,
-        169,
-        250,
-        111
-      ],
-      "accounts": [
-        {
-          "name": "config",
-          "writable": true
-        },
-        {
-          "name": "token_config",
-          "writable": true
-        },
-        {
-          "name": "offer",
-          "writable": true
-        },
-        {
-          "name": "order",
-          "writable": true
-        },
-        {
-          "name": "authority",
-          "writable": true,
-          "signer": true
-        },
-        {
-          "name": "mint"
-        },
-        {
-          "name": "fee_token_account",
-          "writable": true
-        },
-        {
-          "name": "deposit_token_account",
-          "writable": true
-        },
-        {
-          "name": "escrow_token_account",
-          "writable": true
-        },
-        {
-          "name": "token_program"
-        }
-      ],
-      "args": [
-        {
-          "name": "order_id",
-          "type": "u64"
-        }
-      ]
-    },
-    {
-      "name": "settle_by_offer",
-      "discriminator": [
-        176,
-        103,
-        130,
-        97,
-        34,
-        36,
-        244,
-        42
-      ],
-      "accounts": [
-        {
-          "name": "config",
-          "writable": true
-        },
-        {
-          "name": "token_config",
-          "writable": true
-        },
-        {
-          "name": "offer",
-          "writable": true
-        },
-        {
-          "name": "order",
-          "writable": true
-        },
-        {
-          "name": "authority",
-          "writable": true,
-          "signer": true
-        },
-        {
-          "name": "token_mint"
-        },
-        {
-          "name": "mint"
-        },
-        {
-          "name": "fee_token_account",
-          "writable": true
-        },
-        {
-          "name": "deposit_token_account",
-          "writable": true
-        },
-        {
-          "name": "escrow_token_account",
-          "writable": true
-        },
-        {
-          "name": "order_deposit_token_account",
-          "writable": true
-        },
-        {
-          "name": "order_escrow_token_account",
-          "writable": true
-        },
-        {
-          "name": "config_withdraw_token_account",
-          "writable": true
-        },
-        {
-          "name": "config_deposit_token_account",
-          "writable": true
-        },
-        {
-          "name": "token_program"
-        }
-      ],
-      "args": [
-        {
-          "name": "order_id",
-          "type": "u64"
-        }
-      ]
-    },
-    {
-      "name": "settle_by_order",
-      "discriminator": [
-        141,
-        238,
-        13,
-        182,
-        78,
-        43,
-        166,
-        168
+        66
       ],
       "accounts": [
         {
@@ -622,46 +589,42 @@
           "writable": true
         },
         {
-          "name": "authority",
-          "writable": true,
-          "signer": true
+          "name": "ex_token"
+        },
+        {
+          "name": "fee_ata",
+          "writable": true
+        },
+        {
+          "name": "seller_ata",
+          "writable": true
+        },
+        {
+          "name": "offer_escrow",
+          "writable": true
+        },
+        {
+          "name": "order_escrow",
+          "writable": true
         },
         {
           "name": "token_mint"
         },
         {
-          "name": "mint"
-        },
-        {
-          "name": "fee_token_account",
+          "name": "buyer_token_ata",
           "writable": true
         },
         {
-          "name": "deposit_token_account",
-          "writable": true
-        },
-        {
-          "name": "escrow_token_account",
-          "writable": true
-        },
-        {
-          "name": "offer_deposit_token_account",
-          "writable": true
-        },
-        {
-          "name": "offer_escrow_token_account",
-          "writable": true
-        },
-        {
-          "name": "config_withdraw_token_account",
-          "writable": true
-        },
-        {
-          "name": "config_deposit_token_account",
+          "name": "seller_token_ata",
           "writable": true
         },
         {
           "name": "token_program"
+        },
+        {
+          "name": "authority",
+          "writable": true,
+          "signer": true
         }
       ],
       "args": [
@@ -698,19 +661,13 @@
         {
           "name": "fee_settle",
           "type": {
-            "option": "u64"
+            "option": "f64"
           }
         },
         {
           "name": "fee_cancel",
           "type": {
-            "option": "u64"
-          }
-        },
-        {
-          "name": "ref_bonus",
-          "type": {
-            "option": "u64"
+            "option": "f64"
           }
         },
         {
@@ -746,15 +703,34 @@
           "name": "authority",
           "writable": true,
           "signer": true
-        },
-        {
-          "name": "clock"
         }
       ],
       "args": [
         {
           "name": "token_id",
           "type": "u64"
+        },
+        {
+          "name": "settle_duration",
+          "type": {
+            "option": "i64"
+          }
+        },
+        {
+          "name": "token",
+          "type": {
+            "option": "pubkey"
+          }
+        },
+        {
+          "name": "status",
+          "type": {
+            "option": {
+              "defined": {
+                "name": "TokenStatus"
+              }
+            }
+          }
         },
         {
           "name": "name",
@@ -772,28 +748,6 @@
           "name": "symbol",
           "type": {
             "option": "string"
-          }
-        },
-        {
-          "name": "settle_duration",
-          "type": {
-            "option": "i64"
-          }
-        },
-        {
-          "name": "status",
-          "type": {
-            "option": {
-              "defined": {
-                "name": "TokenConfigStatus"
-              }
-            }
-          }
-        },
-        {
-          "name": "token",
-          "type": {
-            "option": "pubkey"
           }
         },
         {
@@ -865,66 +819,201 @@
       ]
     }
   ],
+  "events": [
+    {
+      "name": "OfferCancelled",
+      "discriminator": [
+        45,
+        42,
+        175,
+        214,
+        51,
+        192,
+        154,
+        9
+      ]
+    },
+    {
+      "name": "OfferCreated",
+      "discriminator": [
+        31,
+        236,
+        215,
+        144,
+        75,
+        45,
+        157,
+        87
+      ]
+    },
+    {
+      "name": "OrderCancelled",
+      "discriminator": [
+        108,
+        56,
+        128,
+        68,
+        168,
+        113,
+        168,
+        239
+      ]
+    },
+    {
+      "name": "OrderClaimed",
+      "discriminator": [
+        216,
+        186,
+        131,
+        38,
+        14,
+        138,
+        182,
+        248
+      ]
+    },
+    {
+      "name": "OrderCreated",
+      "discriminator": [
+        224,
+        1,
+        229,
+        63,
+        254,
+        60,
+        190,
+        159
+      ]
+    },
+    {
+      "name": "OrderSettled",
+      "discriminator": [
+        32,
+        21,
+        123,
+        33,
+        68,
+        59,
+        136,
+        131
+      ]
+    }
+  ],
   "errors": [
     {
       "code": 6000,
       "name": "FeeSettleTooHigh",
-      "msg": "Settle fee is too high"
+      "msg": "Settle Fee must be less than 100"
     },
     {
       "code": 6001,
       "name": "FeeCancelTooHigh",
-      "msg": "Cancel fee is too high"
+      "msg": "Cancel Fee must be less than 100"
     },
     {
       "code": 6002,
-      "name": "RefBonusTooHigh",
-      "msg": "Referral bonus is too high"
+      "name": "SettleDurationTooShort",
+      "msg": "Minimum settle duration must be 1 day"
     },
     {
       "code": 6003,
-      "name": "TokenAlreadyInitialized",
-      "msg": "Token is already initialize"
+      "name": "TokenStatusActive",
+      "msg": "Token status is active"
     },
     {
       "code": 6004,
-      "name": "TokenAlreadyEnded",
-      "msg": "Token status already ended"
+      "name": "TokenStatusEnded",
+      "msg": "Token status is ended"
     },
     {
       "code": 6005,
-      "name": "SettleDurationRequired",
-      "msg": "Settle duration is required"
+      "name": "TokenAddressNotSet",
+      "msg": "Token mint address is not set"
     },
     {
       "code": 6006,
-      "name": "TokenNotInitialized",
-      "msg": "Token is not initialized"
+      "name": "SettleNotEnded",
+      "msg": "Settle time has not ended yet"
     },
     {
       "code": 6007,
-      "name": "TokenSettleNotStarted",
-      "msg": "Token settle is not started"
+      "name": "TokenNotActive",
+      "msg": "Token status not active"
     },
     {
       "code": 6008,
-      "name": "TokenSettleNotEnded",
-      "msg": "Token settle not ended"
+      "name": "MinOfferError",
+      "msg": "Offer must be of minimum 10$"
     },
     {
       "code": 6009,
-      "name": "TokenConfigMismatch",
-      "msg": "Token and config mismatch"
+      "name": "OfferNotOpen",
+      "msg": "Offer status is not open"
     },
     {
       "code": 6010,
-      "name": "InvalidAmount",
-      "msg": "Amount must be greater than zero"
+      "name": "NoOfferAmountLeft",
+      "msg": "No offer remaining amount"
     },
     {
       "code": 6011,
-      "name": "Err",
-      "msg": "ERR"
+      "name": "ExTokenMismatch",
+      "msg": "ExToken mismatched"
+    },
+    {
+      "code": 6012,
+      "name": "OfferTypeInvalid",
+      "msg": "Offer type invalid"
+    },
+    {
+      "code": 6013,
+      "name": "InsufficientAmount",
+      "msg": "More amount required for allocation"
+    },
+    {
+      "code": 6014,
+      "name": "InvalidAmount",
+      "msg": "Order amount is invalid"
+    },
+    {
+      "code": 6015,
+      "name": "FullMatchRequired",
+      "msg": "Amount must match fully with offer amount"
+    },
+    {
+      "code": 6016,
+      "name": "BuyerInvalid",
+      "msg": "Buyer is invalid"
+    },
+    {
+      "code": 6017,
+      "name": "MinOrderError",
+      "msg": "Order must be of minimum 1$"
+    },
+    {
+      "code": 6018,
+      "name": "SellerInvalid",
+      "msg": "Seller is invalid"
+    },
+    {
+      "code": 6019,
+      "name": "TokenNotSettle",
+      "msg": "Token status not settle"
+    },
+    {
+      "code": 6020,
+      "name": "SettleDurationEnded",
+      "msg": "Settle duration has ended"
+    },
+    {
+      "code": 6021,
+      "name": "TokenNotEnded",
+      "msg": "Token status has not ended yet"
+    },
+    {
+      "code": 6022,
+      "name": "OrderNotPending",
+      "msg": "Order status not pending"
     }
   ],
   "types": [
@@ -934,50 +1023,32 @@
         "kind": "struct",
         "fields": [
           {
-            "name": "bump",
-            "type": "u8"
-          },
-          {
-            "name": "token_count",
-            "type": "u64"
-          },
-          {
-            "name": "offer_count",
-            "type": "u64"
-          },
-          {
-            "name": "fee_settle",
-            "type": "u64"
-          },
-          {
-            "name": "fee_cancel",
-            "type": "u64"
-          },
-          {
-            "name": "ref_bonus",
-            "type": "u64"
+            "name": "authority",
+            "type": "pubkey"
           },
           {
             "name": "fee_wallet",
             "type": "pubkey"
           },
           {
-            "name": "authority",
-            "type": "pubkey"
-          }
-        ]
-      }
-    },
-    {
-      "name": "FillType",
-      "type": {
-        "kind": "enum",
-        "variants": [
-          {
-            "name": "Partial"
+            "name": "fee_settle",
+            "type": "f64"
           },
           {
-            "name": "Single"
+            "name": "fee_cancel",
+            "type": "f64"
+          },
+          {
+            "name": "last_token_id",
+            "type": "u64"
+          },
+          {
+            "name": "last_offer_id",
+            "type": "u64"
+          },
+          {
+            "name": "bump",
+            "type": "u8"
           }
         ]
       }
@@ -1017,19 +1088,19 @@
           },
           {
             "name": "mark_price",
-            "type": "f32"
+            "type": "f64"
           },
           {
             "name": "price_per_token",
-            "type": "u64"
+            "type": "f64"
           },
           {
             "name": "amount",
-            "type": "u64"
+            "type": "f64"
           },
           {
             "name": "filled_amount",
-            "type": "u64"
+            "type": "f64"
           },
           {
             "name": "ex_token",
@@ -1040,7 +1111,7 @@
             "type": "pubkey"
           },
           {
-            "name": "order_count",
+            "name": "last_order_id",
             "type": "u64"
           },
           {
@@ -1056,12 +1127,8 @@
             }
           },
           {
-            "name": "fill_type",
-            "type": {
-              "defined": {
-                "name": "FillType"
-              }
-            }
+            "name": "is_full_match",
+            "type": "bool"
           },
           {
             "name": "status",
@@ -1070,15 +1137,78 @@
                 "name": "OfferStatus"
               }
             }
+          }
+        ]
+      }
+    },
+    {
+      "name": "OfferCancelled",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "authority",
+            "type": "pubkey"
           },
           {
-            "name": "txhash",
-            "type": {
-              "array": [
-                "u8",
-                32
-              ]
-            }
+            "name": "id",
+            "type": "u64"
+          },
+          {
+            "name": "mark_price",
+            "type": "f64"
+          },
+          {
+            "name": "amount",
+            "type": "f64"
+          },
+          {
+            "name": "token_config",
+            "type": "pubkey"
+          },
+          {
+            "name": "ex_token",
+            "type": "pubkey"
+          },
+          {
+            "name": "offer",
+            "type": "pubkey"
+          }
+        ]
+      }
+    },
+    {
+      "name": "OfferCreated",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "authority",
+            "type": "pubkey"
+          },
+          {
+            "name": "id",
+            "type": "u64"
+          },
+          {
+            "name": "mark_price",
+            "type": "f64"
+          },
+          {
+            "name": "amount",
+            "type": "f64"
+          },
+          {
+            "name": "token_config",
+            "type": "pubkey"
+          },
+          {
+            "name": "ex_token",
+            "type": "pubkey"
+          },
+          {
+            "name": "offer",
+            "type": "pubkey"
           }
         ]
       }
@@ -1090,9 +1220,6 @@
         "variants": [
           {
             "name": "Open"
-          },
-          {
-            "name": "Settled"
           },
           {
             "name": "Cancelled"
@@ -1124,7 +1251,11 @@
             "type": "u8"
           },
           {
-            "name": "authority",
+            "name": "buyer",
+            "type": "pubkey"
+          },
+          {
+            "name": "seller",
             "type": "pubkey"
           },
           {
@@ -1157,19 +1288,19 @@
           },
           {
             "name": "amount",
-            "type": "u64"
+            "type": "f64"
+          },
+          {
+            "name": "mark_price",
+            "type": "f64"
+          },
+          {
+            "name": "price_per_token",
+            "type": "f64"
           },
           {
             "name": "escrow_token_account",
             "type": "pubkey"
-          },
-          {
-            "name": "order_type",
-            "type": {
-              "defined": {
-                "name": "OrderType"
-              }
-            }
           },
           {
             "name": "status",
@@ -1178,15 +1309,146 @@
                 "name": "OrderStatus"
               }
             }
+          }
+        ]
+      }
+    },
+    {
+      "name": "OrderCancelled",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "buyer",
+            "type": "pubkey"
           },
           {
-            "name": "txhash",
-            "type": {
-              "array": [
-                "u8",
-                32
-              ]
-            }
+            "name": "seller",
+            "type": "pubkey"
+          },
+          {
+            "name": "order",
+            "type": "pubkey"
+          },
+          {
+            "name": "mark_price",
+            "type": "f64"
+          },
+          {
+            "name": "token_config",
+            "type": "pubkey"
+          },
+          {
+            "name": "ex_token",
+            "type": "pubkey"
+          }
+        ]
+      }
+    },
+    {
+      "name": "OrderClaimed",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "buyer",
+            "type": "pubkey"
+          },
+          {
+            "name": "seller",
+            "type": "pubkey"
+          },
+          {
+            "name": "mark_price",
+            "type": "f64"
+          },
+          {
+            "name": "order",
+            "type": "pubkey"
+          },
+          {
+            "name": "amount",
+            "type": "f64"
+          },
+          {
+            "name": "token_config",
+            "type": "pubkey"
+          },
+          {
+            "name": "ex_token",
+            "type": "pubkey"
+          }
+        ]
+      }
+    },
+    {
+      "name": "OrderCreated",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "buyer",
+            "type": "pubkey"
+          },
+          {
+            "name": "seller",
+            "type": "pubkey"
+          },
+          {
+            "name": "mark_price",
+            "type": "f64"
+          },
+          {
+            "name": "offer",
+            "type": "pubkey"
+          },
+          {
+            "name": "amount",
+            "type": "f64"
+          },
+          {
+            "name": "token_config",
+            "type": "pubkey"
+          },
+          {
+            "name": "ex_token",
+            "type": "pubkey"
+          }
+        ]
+      }
+    },
+    {
+      "name": "OrderSettled",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "buyer",
+            "type": "pubkey"
+          },
+          {
+            "name": "seller",
+            "type": "pubkey"
+          },
+          {
+            "name": "mark_price",
+            "type": "f64"
+          },
+          {
+            "name": "order",
+            "type": "pubkey"
+          },
+          {
+            "name": "amount",
+            "type": "f64"
+          },
+          {
+            "name": "token_config",
+            "type": "pubkey"
+          },
+          {
+            "name": "ex_token",
+            "type": "pubkey"
           }
         ]
       }
@@ -1200,30 +1462,13 @@
             "name": "Pending"
           },
           {
-            "name": "Completed"
+            "name": "Settled"
           },
           {
             "name": "Cancelled"
           },
           {
-            "name": "Unclaimed"
-          },
-          {
             "name": "Claimed"
-          }
-        ]
-      }
-    },
-    {
-      "name": "OrderType",
-      "type": {
-        "kind": "enum",
-        "variants": [
-          {
-            "name": "Buy"
-          },
-          {
-            "name": "Sell"
           }
         ]
       }
@@ -1261,9 +1506,13 @@
             "name": "status",
             "type": {
               "defined": {
-                "name": "TokenConfigStatus"
+                "name": "TokenStatus"
               }
             }
+          },
+          {
+            "name": "settle_duration",
+            "type": "i64"
           },
           {
             "name": "settle_starts",
@@ -1272,13 +1521,7 @@
             }
           },
           {
-            "name": "settle_duration",
-            "type": {
-              "option": "i64"
-            }
-          },
-          {
-            "name": "settle_ends",
+            "name": "settle_time",
             "type": {
               "option": "i64"
             }
@@ -1303,7 +1546,7 @@
       }
     },
     {
-      "name": "TokenConfigStatus",
+      "name": "TokenStatus",
       "type": {
         "kind": "enum",
         "variants": [
@@ -1315,6 +1558,9 @@
           },
           {
             "name": "Ended"
+          },
+          {
+            "name": "Cancelled"
           }
         ]
       }
