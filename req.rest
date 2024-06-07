@@ -22,8 +22,6 @@ GET {{host}}/pre/solana/ex-token
 
 GET {{host}}/pre/solana/prices
 
-
-
 ###START###
 GET {{host}}/pre/solana/config
 
@@ -34,7 +32,13 @@ GET {{host}}/pre/solana/token?status=active
 GET {{host}}/pre/solana/token/6MzoZzzbqYDvgYP6Lfv6Gqzso4wr6qwAP6M9AB8WCdey
 
 ###
-GET {{host}}/pre/solana/offers?authority=HTBhNDDkFgJiuJLuDo8wkWPFbhW1XySJcNCzGAUbvjUY&token=6MzoZzzbqYDvgYP6Lfv6Gqzso4wr6qwAP6M9AB8WCdey
+GET {{host}}/pre/solana/offers?authority=&token=
 
 ###
-GET {{host}}/pre/solana/orders?buyer=Hg8qTotGXhbdK2qAiv7kueW2idGku4KQgvkwVc6dZbNz&seller=HTBhNDDkFgJiuJLuDo8wkWPFbhW1XySJcNCzGAUbvjUY&offer=2iPoghDm6a6KMkiYij2Yiwq6ompyxEKquG1ctZenxJdC
+GET {{host}}/pre/solana/orders?buyer=&seller=&offer=
+
+###
+GET {{host}}/pre/solana/asset-info/HTBhNDDkFgJiuJLuDo8wkWPFbhW1XySJcNCzGAUbvjUY
+
+###
+GET {{host}}/pre/solana/assets/HTBhNDDkFgJiuJLuDo8wkWPFbhW1XySJcNCzGAUbvjUY

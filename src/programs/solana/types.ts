@@ -5,7 +5,7 @@
  * IDL can be found at `target/idl/premarket_solana_contract.json`.
  */
 export type PremarketSolanaContract = {
-  "address": "DxWUvJH4GGhRkZL81rWVoJHyaHTYW8oCPXwdxF9VVkLk",
+  "address": "Grozac6oenHzNpWQyTVbizfTqnucGwagUtc7ZFvRCCgv",
   "metadata": {
     "name": "premarketSolanaContract",
     "version": "0.1.0",
@@ -973,8 +973,8 @@ export type PremarketSolanaContract = {
     },
     {
       "code": 6013,
-      "name": "insufficientAmount",
-      "msg": "More amount required for allocation"
+      "name": "insufficientAllocations",
+      "msg": "Amount too high for allocation"
     },
     {
       "code": 6014,
@@ -1305,6 +1305,10 @@ export type PremarketSolanaContract = {
             "type": "f64"
           },
           {
+            "name": "exToken",
+            "type": "pubkey"
+          },
+          {
             "name": "escrowTokenAccount",
             "type": "pubkey"
           },
@@ -1313,6 +1317,14 @@ export type PremarketSolanaContract = {
             "type": {
               "defined": {
                 "name": "orderStatus"
+              }
+            }
+          },
+          {
+            "name": "orderType",
+            "type": {
+              "defined": {
+                "name": "orderType"
               }
             }
           }
@@ -1475,6 +1487,20 @@ export type PremarketSolanaContract = {
           },
           {
             "name": "claimed"
+          }
+        ]
+      }
+    },
+    {
+      "name": "orderType",
+      "type": {
+        "kind": "enum",
+        "variants": [
+          {
+            "name": "buy"
+          },
+          {
+            "name": "sell"
           }
         ]
       }

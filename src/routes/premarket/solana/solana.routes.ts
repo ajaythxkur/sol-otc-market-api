@@ -7,7 +7,7 @@ import orderSolanaController from "../../../controllers/premarket/solana/order.s
 const router = express.Router();
 
 router.get("/ex-token", extokenSolanaController.getExToken);
-router.get("/prices", extokenSolanaController.getPrice);
+router.get("/ex-prices", extokenSolanaController.getExTokenWithPrice);
 //CONFIG
 router.get("/config", configSolanaController.getConfig);
 //TOKEN CONFIG
@@ -17,4 +17,8 @@ router.get("/token/:publicKey", tokenconfigSolanaController.getTokenInfo);
 router.get("/offers", offerSolanaController.getOffers);
 //ORDERS
 router.get("/orders", orderSolanaController.getOrders)
+
+router.get("/asset-info/:authority", orderSolanaController.getUserAssetInfo);
+router.get("/assets/:authority", orderSolanaController.getAssets);
+
 export const solanaRoutes = router;

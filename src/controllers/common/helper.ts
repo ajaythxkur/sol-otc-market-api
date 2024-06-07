@@ -39,8 +39,8 @@ export const getTokenEveryAmount = (
         (offer) => offer.account.markPrice * Number(offer.account.amount),
       )
     })
-    const today = dayjs().subtract(1, "day").format('YYYY-MM-DD')
-    const yesterday = dayjs().format('YYYY-MM-DD') // NEED FIX
+    const today = dayjs().format('YYYY-MM-DD')
+    const yesterday = dayjs().subtract(1, "day").format('YYYY-MM-DD') // NEED FIX
     const volume24hr = perDaySum[today] || 0
     const offerSumYesterday = perDaySum[yesterday] || 0    
     const volume24hrChange =

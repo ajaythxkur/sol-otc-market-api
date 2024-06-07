@@ -1,5 +1,5 @@
 {
-  "address": "DxWUvJH4GGhRkZL81rWVoJHyaHTYW8oCPXwdxF9VVkLk",
+  "address": "Grozac6oenHzNpWQyTVbizfTqnucGwagUtc7ZFvRCCgv",
   "metadata": {
     "name": "premarket_solana_contract",
     "version": "0.1.0",
@@ -967,8 +967,8 @@
     },
     {
       "code": 6013,
-      "name": "InsufficientAmount",
-      "msg": "More amount required for allocation"
+      "name": "InsufficientAllocations",
+      "msg": "Amount too high for allocation"
     },
     {
       "code": 6014,
@@ -1299,6 +1299,10 @@
             "type": "f64"
           },
           {
+            "name": "ex_token",
+            "type": "pubkey"
+          },
+          {
             "name": "escrow_token_account",
             "type": "pubkey"
           },
@@ -1307,6 +1311,14 @@
             "type": {
               "defined": {
                 "name": "OrderStatus"
+              }
+            }
+          },
+          {
+            "name": "order_type",
+            "type": {
+              "defined": {
+                "name": "OrderType"
               }
             }
           }
@@ -1469,6 +1481,20 @@
           },
           {
             "name": "Claimed"
+          }
+        ]
+      }
+    },
+    {
+      "name": "OrderType",
+      "type": {
+        "kind": "enum",
+        "variants": [
+          {
+            "name": "Buy"
+          },
+          {
+            "name": "Sell"
           }
         ]
       }

@@ -44,9 +44,12 @@ const getOffers = async(req: Request, res: Response) => {
                 price_per_token: Number(offer.account.pricePerToken),
                 amount: Number(offer.account.amount),
                 filled_amount: Number(offer.account.filledAmount),
+                remaining_amount: Number(offer.account.amount) - Number(offer.account.filledAmount),
                 ex_token: exToken,
                 is_full_match: offer.account.isFullMatch,
-                status: _.keys(offer.account.status)[0]
+                status: _.keys(offer.account.status)[0],
+                offer_type: _.keys(offer.account.offerType)[0],
+                collateral: Number(offer.account.pricePerToken) * Number(offer.account.amount)
             }
         }), ["created_at"], ["asc"]);
         return res.status(200).json({ data: offers })

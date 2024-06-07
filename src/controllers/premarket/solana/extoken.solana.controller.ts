@@ -39,7 +39,7 @@ const getExToken = async (_req: Request, res: Response) => {
         return res.status(500).json({ error: err.message });
     }
 }
-const getPrice = async (_req: Request, res: Response) => {
+const getExTokenWithPrice = async (_req: Request, res: Response) => {
     try {
         const priceData = await cache.get("prices");
         return res.status(200).json({ data: priceData });
@@ -49,5 +49,5 @@ const getPrice = async (_req: Request, res: Response) => {
 }
 export default {
     getExToken,
-    getPrice
+    getExTokenWithPrice
 }
