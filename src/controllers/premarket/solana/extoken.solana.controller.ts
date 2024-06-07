@@ -6,19 +6,22 @@ export const getMints = () => {
         {
             name: "SOLANA",
             symbol: "SOL",
-            mint: NATIVE_MINT.toBase58()
+            mint: NATIVE_MINT.toBase58(),
+            image: "https://i.postimg.cc/CLsCQmtW/solana-Logo-Mark.png"
         },
     ]
     const DEVNET = [
         {
             name: "SOLANA",
             symbol: "SOL",
-            mint: NATIVE_MINT.toBase58()
+            mint: NATIVE_MINT.toBase58(),
+            image: "https://i.postimg.cc/CLsCQmtW/solana-Logo-Mark.png"
         },
         {
             name: "Strong Legends",
             symbol: "LGND",
-            mint: "379232W1wUh7N3eHdxtqknsVwJLfCPbz9vzraEHkVE8g"
+            mint: "379232W1wUh7N3eHdxtqknsVwJLfCPbz9vzraEHkVE8g",
+            image: ""
         }
     ]
     let data = LOCAL;

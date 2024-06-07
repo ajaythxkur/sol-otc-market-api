@@ -1,87 +1,116 @@
 import { Request, Response } from "express";
-// import { program } from "../../../programs/solana/program.solana";
-// import { configPda } from "./config.solana.controller";
-// import _ from "lodash";
-// import { web3 } from "@coral-xyz/anchor";
-// import BN from "bn.js"
-// import * as bs58 from "bs58";
-// export const TOKEN_CONFIG_SEED_PREFIX = "token_config";
-// export const createTokenConfigPda = (id: number) => {
-//     const [pda, _bump] = web3.PublicKey.findProgramAddressSync(
-//         [Buffer.from(TOKEN_CONFIG_SEED_PREFIX), configPda.toBuffer(), new BN(id).toArrayLike(Buffer, "le", 8)],
-//         program.programId
-//     )
-//     return pda;
-// }
-const getTokenConfigs = async (req: Request, res: Response) => {
-    // try {
-    //     const { status } = req.query;
-    //     const filters = [
-    //         {
-
-    //         memcmp: {
-    //             offset: 8 + 8,
-    //             bytes: bs58.encode(Buffer.from("The"))
-    //         }
-    //     }
-    // ];
-    //     if(status){
-
-    //     }
-    //     // filters.push({
-    //     //     memcmp:{
-    //     //         offset: 8,
-    //     //         bytes: bs58.encode()
-    //     //     }
-    //     // })
-    //     const tokenConfig = await program.account.tokenConfig.all(filters);
-    //     const pickedTokenConfig = _.map(tokenConfig, (token) => {
-    //         let settleEnds = null;
-    //         if (token.account.settleStarts && token.account.settleDuration) {
-    //             settleEnds = Number(token.account.settleStarts) + (Number(token.account.settleDuration) * 1000);
-    //         }
-    //         return {
-    //             publicKey: token.publicKey,
-    //             name: token.account.name,
-    //             logo: token.account.logo,
-    //             symbol: token.account.symbol,
-    //             settleStarts: token.account.settleStarts,
-    //             settleDuration: token.account.settleDuration,
-    //             settleEnds,
-    //             website: token.account.website,
-    //             twitter: token.account.twitter,
-    //             tokenStatus: token.account.status
-    //         }
-    //     })
-    //     return res.status(200).json({ data: pickedTokenConfig })
-    // } catch (error: any) {
-    //     return res.status(500).json({ error: error.message })
-    // }
+import * as bs58 from "bs58";
+import { getProgram } from "../../../programs/solana/program.solana";
+import _ from "lodash";
+import { TOKEN_STATUS } from "../../common/variables";
+import { getTokenEveryAmount } from "../../common/helper";
+import { web3 } from "@coral-xyz/anchor"
+type TokenStatusKey = keyof typeof TOKEN_STATUS;
+function isTokenStatusKey(status: any): status is TokenStatusKey {
+    return typeof status === 'string' && status in TOKEN_STATUS;
 }
-const getTokenConfig = async (req: Request, res: Response) => {
-    // try {
-    //     const publicKey = req.params.publicKey;
-    //     const tokenConfig = await program.account.tokenConfig.fetch(new web3.PublicKey(publicKey));
-    //     let settleEnds = null;
-    //     if (tokenConfig.settleStarts && tokenConfig.settleDuration) {
-    //         settleEnds = Number(tokenConfig.settleStarts) + (Number(tokenConfig.settleDuration) * 1000);
-    //     }
-    //     const pickedTokenConfig = {
-    //         name: tokenConfig.name,
-    //         logo: tokenConfig.logo,
-    //         symbol: tokenConfig.symbol,
-    //         settleStarts: tokenConfig.settleStarts,
-    //         settleDuration: tokenConfig.settleDuration,
-    //         settleEnds,
-    //         website: tokenConfig.website,
-    //         twitter: tokenConfig.twitter
-    //     }
-    //     return res.status(200).json({ data: pickedTokenConfig })
-    // } catch (error: any) {
-    //     return res.status(500).json({ error: error.message })
-    // }
+const getTokens = async (req: Request, res: Response) => {
+    try {
+        const program = getProgram()
+        const { status } = req.query;
+        const statusOffset = 8 + 348;
+        const filters = [];
+        if (isTokenStatusKey(status)) {
+            filters.push({
+                memcmp: {
+                    offset: statusOffset,
+                    bytes: bs58.encode([TOKEN_STATUS[status]])
+                }
+            })
+        }
+
+        const tokenConfig = await program.account.tokenConfig.all(filters);
+        const tokenOfferOffset = 8 + 65;
+        const tokenConfigData = await Promise.all(_.map(tokenConfig, async (token) => {
+            const offerAccounts = await program.account.offer.all([
+                {
+                    memcmp: {
+                        offset: tokenOfferOffset,
+                        bytes: bs58.encode(token.publicKey.toBuffer())
+                    }
+                }
+            ]);
+            const orderedOffers = _.orderBy(
+                offerAccounts,
+                [(offer) => Number(offer.account.createdAt)],
+                ['desc'],
+            )
+            
+            const { last_price, last_price_change, vol24hr, vol24hr_change, volAll } =
+                getTokenEveryAmount(orderedOffers)
+            return {
+                pubkey: token.publicKey.toBase58(),
+                name: token.account.name,
+                logo: token.account.logo,
+                symbol: token.account.symbol,
+                last_price,
+                last_price_change,
+                vol24hr,
+                vol24hr_change,
+                volAll,
+                settle_starts: token.account.settleStarts
+                    ? Number(token.account.settleStarts)
+                    : null,
+                settle_ends: token.account.settleStarts
+                    ? Number(token.account.settleStarts) + Number(token.account.settleDuration)
+                    : null,
+            }
+        }))
+        return res.status(200).json({ data: tokenConfigData })
+    } catch (error: any) {
+        return res.status(500).json({ error: error.message })
+    }
+}
+const getTokenInfo = async (req: Request, res: Response) => {
+    try {
+        const program = getProgram()
+        const publicKey = req.params.publicKey;
+        const tokenPda = new web3.PublicKey(publicKey);
+        const token = await program.account.tokenConfig.fetch(tokenPda);
+        const tokenOfferOffset = 8 + 348;
+        const offerAccounts = await program.account.offer.all([
+            {
+                memcmp: {
+                    offset: tokenOfferOffset,
+                    bytes: bs58.encode(tokenPda.toBuffer())
+                }
+            }
+        ]);
+        const orderedOffers = _.orderBy(
+            offerAccounts,
+            [(offer) => Number(offer.account.createdAt)],
+            ['desc'],
+        )
+        const { last_price, last_price_change, vol24hr, vol24hr_change, volAll } =
+            getTokenEveryAmount(orderedOffers)
+        const pickedTokenConfig = {
+            pubkey: publicKey,
+            name: token.name,
+            logo: token.logo,
+            symbol: token.symbol,
+            last_price,
+            last_price_change,
+            vol24hr,
+            vol24hr_change,
+            volAll,
+            settle_starts: token.settleStarts
+                ? Number(token.settleStarts)
+                : null,
+            settle_ends: token.settleStarts
+                ? Number(token.settleStarts) + Number(token.settleDuration)
+                : null,
+        }
+        return res.status(200).json({ data: pickedTokenConfig })
+    } catch (error: any) {
+        return res.status(500).json({ error: error.message })
+    }
 }
 export default {
-    getTokenConfigs,
-    getTokenConfig,
+    getTokens,
+    getTokenInfo,
 }
