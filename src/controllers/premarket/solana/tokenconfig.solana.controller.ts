@@ -61,7 +61,11 @@ const getTokens = async (req: Request, res: Response) => {
                     : null,
                 website: token.account.website,
                 twitter: token.account.twitter,
-                status: _.keys(token.account.status)[0]
+                status: _.keys(token.account.status)[0],
+                settle_time: token.account.settleTime
+                ? Number(token.account.settleTime)
+                : null,
+                settle_duration: Number(token.account.settleDuration)
             }
         }))
         return res.status(200).json({ data: tokenConfigData })
@@ -75,6 +79,7 @@ const getTokenInfo = async (req: Request, res: Response) => {
         const publicKey = req.params.publicKey;
         const tokenPda = new web3.PublicKey(publicKey);
         const token = await program.account.tokenConfig.fetch(tokenPda);
+        
         const tokenOfferOffset = 8 + 65;
         const offerAccounts = await program.account.offer.all([
             {
@@ -109,7 +114,11 @@ const getTokenInfo = async (req: Request, res: Response) => {
                 : null,
             website: token.website,
             twitter: token.twitter,
-            status: _.keys(token.status)[0]
+            status: _.keys(token.status)[0],
+            settle_time: token.settleTime
+            ? Number(token.settleTime)
+            : null,
+            settle_duration: Number(token.settleDuration)
         }
         return res.status(200).json({ data: pickedTokenConfig })
     } catch (error: any) {
