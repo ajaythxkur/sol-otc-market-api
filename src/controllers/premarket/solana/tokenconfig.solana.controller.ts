@@ -60,7 +60,8 @@ const getTokens = async (req: Request, res: Response) => {
                     ? Number(token.account.settleStarts) + Number(token.account.settleDuration)
                     : null,
                 website: token.account.website,
-                twitter: token.account.twitter
+                twitter: token.account.twitter,
+                status: _.keys(token.account.status)[0]
             }
         }))
         return res.status(200).json({ data: tokenConfigData })
@@ -107,7 +108,8 @@ const getTokenInfo = async (req: Request, res: Response) => {
                 ? Number(token.settleStarts) + Number(token.settleDuration)
                 : null,
             website: token.website,
-            twitter: token.twitter
+            twitter: token.twitter,
+            status: _.keys(token.status)[0]
         }
         return res.status(200).json({ data: pickedTokenConfig })
     } catch (error: any) {
