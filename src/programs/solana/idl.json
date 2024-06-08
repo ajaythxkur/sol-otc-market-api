@@ -1,5 +1,5 @@
 {
-  "address": "Grozac6oenHzNpWQyTVbizfTqnucGwagUtc7ZFvRCCgv",
+  "address": "G3ouckQhpvS5JnLbPj4FqDdE3xCfBZ1Dn7Jx49QZjCiJ",
   "metadata": {
     "name": "premarket_solana_contract",
     "version": "0.1.0",
@@ -7,66 +7,6 @@
     "description": "Created with Anchor"
   },
   "instructions": [
-    {
-      "name": "cancel_buy_order",
-      "discriminator": [
-        168,
-        199,
-        175,
-        242,
-        230,
-        250,
-        27,
-        100
-      ],
-      "accounts": [
-        {
-          "name": "config",
-          "writable": true
-        },
-        {
-          "name": "token_config",
-          "writable": true
-        },
-        {
-          "name": "offer",
-          "writable": true
-        },
-        {
-          "name": "order",
-          "writable": true
-        },
-        {
-          "name": "ex_token"
-        },
-        {
-          "name": "fee_ata",
-          "writable": true
-        },
-        {
-          "name": "user_ata",
-          "writable": true
-        },
-        {
-          "name": "escrow_token_account",
-          "writable": true
-        },
-        {
-          "name": "token_program"
-        },
-        {
-          "name": "authority",
-          "writable": true,
-          "signer": true
-        }
-      ],
-      "args": [
-        {
-          "name": "order_id",
-          "type": "u64"
-        }
-      ]
-    },
     {
       "name": "cancel_offer",
       "discriminator": [
@@ -119,66 +59,6 @@
       "args": [
         {
           "name": "offer_id",
-          "type": "u64"
-        }
-      ]
-    },
-    {
-      "name": "cancel_sell_order",
-      "discriminator": [
-        35,
-        49,
-        106,
-        38,
-        91,
-        127,
-        157,
-        20
-      ],
-      "accounts": [
-        {
-          "name": "config",
-          "writable": true
-        },
-        {
-          "name": "token_config",
-          "writable": true
-        },
-        {
-          "name": "offer",
-          "writable": true
-        },
-        {
-          "name": "order",
-          "writable": true
-        },
-        {
-          "name": "ex_token"
-        },
-        {
-          "name": "fee_ata",
-          "writable": true
-        },
-        {
-          "name": "user_ata",
-          "writable": true
-        },
-        {
-          "name": "escrow_token_account",
-          "writable": true
-        },
-        {
-          "name": "token_program"
-        },
-        {
-          "name": "authority",
-          "writable": true,
-          "signer": true
-        }
-      ],
-      "args": [
-        {
-          "name": "order_id",
           "type": "u64"
         }
       ]
@@ -1223,6 +1103,9 @@
           },
           {
             "name": "Cancelled"
+          },
+          {
+            "name": "Filled"
           }
         ]
       }
@@ -1307,18 +1190,18 @@
             "type": "pubkey"
           },
           {
-            "name": "status",
-            "type": {
-              "defined": {
-                "name": "OrderStatus"
-              }
-            }
-          },
-          {
             "name": "order_type",
             "type": {
               "defined": {
                 "name": "OrderType"
+              }
+            }
+          },
+          {
+            "name": "status",
+            "type": {
+              "defined": {
+                "name": "OrderStatus"
               }
             }
           }
@@ -1475,9 +1358,6 @@
           },
           {
             "name": "Settled"
-          },
-          {
-            "name": "Cancelled"
           },
           {
             "name": "Claimed"

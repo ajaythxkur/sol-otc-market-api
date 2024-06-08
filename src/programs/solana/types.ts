@@ -5,7 +5,7 @@
  * IDL can be found at `target/idl/premarket_solana_contract.json`.
  */
 export type PremarketSolanaContract = {
-  "address": "Grozac6oenHzNpWQyTVbizfTqnucGwagUtc7ZFvRCCgv",
+  "address": "G3ouckQhpvS5JnLbPj4FqDdE3xCfBZ1Dn7Jx49QZjCiJ",
   "metadata": {
     "name": "premarketSolanaContract",
     "version": "0.1.0",
@@ -13,66 +13,6 @@ export type PremarketSolanaContract = {
     "description": "Created with Anchor"
   },
   "instructions": [
-    {
-      "name": "cancelBuyOrder",
-      "discriminator": [
-        168,
-        199,
-        175,
-        242,
-        230,
-        250,
-        27,
-        100
-      ],
-      "accounts": [
-        {
-          "name": "config",
-          "writable": true
-        },
-        {
-          "name": "tokenConfig",
-          "writable": true
-        },
-        {
-          "name": "offer",
-          "writable": true
-        },
-        {
-          "name": "order",
-          "writable": true
-        },
-        {
-          "name": "exToken"
-        },
-        {
-          "name": "feeAta",
-          "writable": true
-        },
-        {
-          "name": "userAta",
-          "writable": true
-        },
-        {
-          "name": "escrowTokenAccount",
-          "writable": true
-        },
-        {
-          "name": "tokenProgram"
-        },
-        {
-          "name": "authority",
-          "writable": true,
-          "signer": true
-        }
-      ],
-      "args": [
-        {
-          "name": "orderId",
-          "type": "u64"
-        }
-      ]
-    },
     {
       "name": "cancelOffer",
       "discriminator": [
@@ -125,66 +65,6 @@ export type PremarketSolanaContract = {
       "args": [
         {
           "name": "offerId",
-          "type": "u64"
-        }
-      ]
-    },
-    {
-      "name": "cancelSellOrder",
-      "discriminator": [
-        35,
-        49,
-        106,
-        38,
-        91,
-        127,
-        157,
-        20
-      ],
-      "accounts": [
-        {
-          "name": "config",
-          "writable": true
-        },
-        {
-          "name": "tokenConfig",
-          "writable": true
-        },
-        {
-          "name": "offer",
-          "writable": true
-        },
-        {
-          "name": "order",
-          "writable": true
-        },
-        {
-          "name": "exToken"
-        },
-        {
-          "name": "feeAta",
-          "writable": true
-        },
-        {
-          "name": "userAta",
-          "writable": true
-        },
-        {
-          "name": "escrowTokenAccount",
-          "writable": true
-        },
-        {
-          "name": "tokenProgram"
-        },
-        {
-          "name": "authority",
-          "writable": true,
-          "signer": true
-        }
-      ],
-      "args": [
-        {
-          "name": "orderId",
           "type": "u64"
         }
       ]
@@ -1229,6 +1109,9 @@ export type PremarketSolanaContract = {
           },
           {
             "name": "cancelled"
+          },
+          {
+            "name": "filled"
           }
         ]
       }
@@ -1313,18 +1196,18 @@ export type PremarketSolanaContract = {
             "type": "pubkey"
           },
           {
-            "name": "status",
-            "type": {
-              "defined": {
-                "name": "orderStatus"
-              }
-            }
-          },
-          {
             "name": "orderType",
             "type": {
               "defined": {
                 "name": "orderType"
+              }
+            }
+          },
+          {
+            "name": "status",
+            "type": {
+              "defined": {
+                "name": "orderStatus"
               }
             }
           }
@@ -1481,9 +1364,6 @@ export type PremarketSolanaContract = {
           },
           {
             "name": "settled"
-          },
-          {
-            "name": "cancelled"
           },
           {
             "name": "claimed"
