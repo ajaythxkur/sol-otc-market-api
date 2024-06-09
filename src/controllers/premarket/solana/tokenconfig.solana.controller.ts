@@ -2,8 +2,8 @@ import { Request, Response } from "express";
 import * as bs58 from "bs58";
 import { getProgram } from "../../../programs/solana/program.solana";
 import _ from "lodash";
-import { TOKEN_STATUS } from "../../common/variables";
-import { getTokenEveryAmount } from "../../common/helper";
+import { TOKEN_STATUS } from "../../../common/variables";
+import { getTokenEveryAmount } from "../../../common/helper";
 import { web3 } from "@coral-xyz/anchor"
 type TokenStatusKey = keyof typeof TOKEN_STATUS;
 function isTokenStatusKey(status: any): status is TokenStatusKey {

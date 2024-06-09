@@ -42,3 +42,15 @@ GET {{host}}/pre/solana/asset-info/HTBhNDDkFgJiuJLuDo8wkWPFbhW1XySJcNCzGAUbvjUY
 
 ###
 GET {{host}}/pre/solana/assets/HTBhNDDkFgJiuJLuDo8wkWPFbhW1XySJcNCzGAUbvjUY
+
+###
+GET {{host}}/app/user/xyz
+
+###
+POST {{host}}/app/discord/xyz
+Content-Type: application/json
+
+{
+    "discordName": "Strong",
+    "discordId":3344
+}
