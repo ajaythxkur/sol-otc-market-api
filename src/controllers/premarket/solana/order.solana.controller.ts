@@ -79,8 +79,6 @@ const getOrders = async (req: Request, res: Response) => {
 }
 const getAssets = async (req: Request, res: Response) => {
     try {
-
-
         const program = getProgram()
         const authority = req.params.authority;
         const authorityPubkey = new anchor.web3.PublicKey(authority);
@@ -91,7 +89,8 @@ const getAssets = async (req: Request, res: Response) => {
         const sellerOrderOffset = 8 + 1 + 32;
         const tokenOrderOffset = 8 + 97;
         const tokenConfigData = await Promise.all(_.map(tokenConfig, async (token) => {
-            const offerAccounts = await program.account.offer.all([
+            const newProgram = getProgram()
+            const offerAccounts = await newProgram.account.offer.all([
                 {
                     memcmp: {
                         offset: tokenOfferOffset,
@@ -105,7 +104,8 @@ const getAssets = async (req: Request, res: Response) => {
                     }
                 }
             ]);
-            const buyOrderAccounts = await program.account.order.all([
+            const newProgram2 = getProgram()
+            const buyOrderAccounts = await newProgram2.account.order.all([
                 {
                     memcmp: {
                         offset: tokenOrderOffset,
@@ -119,7 +119,8 @@ const getAssets = async (req: Request, res: Response) => {
                     }
                 }
             ]);
-            const sellOrderAccounts = await program.account.order.all([
+            const newProgram3 = getProgram()
+            const sellOrderAccounts = await newProgram3.account.order.all([
                 {
                     memcmp: {
                         offset: tokenOrderOffset,
@@ -266,8 +267,8 @@ const getUserAssetInfo = async (req: Request, res: Response) => {
         const trading_volume = _.reduce(tradingAccounts, (prev, next) => {
             return prev + (next.mark_price * next.amount)
         }, 0)
-
-        const userOffers = await program.account.offer.all(offerFilters);
+        const newProgram1 = getProgram()
+        const userOffers = await newProgram1.account.offer.all(offerFilters);
         const offersByUser = _.map(userOffers, (offer) => {
             const exTokenMints = getMints();
             const exToken = _.find(exTokenMints, (ex) => ex.mint === offer.account.exToken.toBase58());
@@ -294,7 +295,8 @@ const getUserAssetInfo = async (req: Request, res: Response) => {
         const uniquePdas = offerPdaString.filter(obj => !userOfferPdas.some(o => o.toBase58() === obj.toBase58()));
         let newOfferAccounts = offersByUser;
         if (uniquePdas.length > 0) {
-            const offerAccounts = await program.account.offer.fetchMultiple(uniquePdas);
+            const newProgram2 = getProgram()
+            const offerAccounts = await newProgram2.account.offer.fetchMultiple(uniquePdas);
             const availableOffers = _.compact(offerAccounts);
             const offerAcc = _.map(availableOffers, (offer) => {
                 const exTokenMints = getMints();

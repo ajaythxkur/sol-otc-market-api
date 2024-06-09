@@ -27,7 +27,8 @@ const getTokens = async (req: Request, res: Response) => {
         const tokenConfig = await program.account.tokenConfig.all(filters);
         const tokenOfferOffset = 8 + 65;
         const tokenConfigData = await Promise.all(_.map(tokenConfig, async (token) => {
-            const offerAccounts = await program.account.offer.all([
+            const newProgram = getProgram()
+            const offerAccounts = await newProgram.account.offer.all([
                 {
                     memcmp: {
                         offset: tokenOfferOffset,
