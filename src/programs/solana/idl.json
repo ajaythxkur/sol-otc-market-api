@@ -613,6 +613,12 @@
           }
         },
         {
+          "name": "settle_starts",
+          "type": {
+            "option": "i64"
+          }
+        },
+        {
           "name": "name",
           "type": {
             "option": "string"

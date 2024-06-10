@@ -44,6 +44,9 @@ GET {{host}}/pre/solana/asset-info/HTBhNDDkFgJiuJLuDo8wkWPFbhW1XySJcNCzGAUbvjUY
 GET {{host}}/pre/solana/assets/HTBhNDDkFgJiuJLuDo8wkWPFbhW1XySJcNCzGAUbvjUY
 
 ###
+GET {{host}}/pre/solana/history/8fchzr5ZJfM6xnhCCKVcRZ6aVo56haXgJmPq4DJpdJop
+
+###
 GET {{host}}/app/user/xyz
 
 ###

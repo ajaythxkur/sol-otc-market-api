@@ -178,6 +178,100 @@ const getAssets = async (req: Request, res: Response) => {
 
 }
 
+const getUserOrders = async(req: Request, res: Response) => {
+    try {
+        const { token } = req.query;
+        const authority = req.params.authority;
+        const pubkey = new anchor.web3.PublicKey(authority);
+        const program = getProgram()
+        const orderTokenOffset = 8 + 97;
+        const buyOffset = 8 + 1;
+        const buyOrderFilters = [
+            {
+                memcmp: {
+                    offset: buyOffset,
+                    bytes: bs58.encode(pubkey.toBuffer())
+                }
+            }
+        ];
+        const sellOffset = 8 + 1 + 32;
+        const sellOrderFilters = [
+            {
+                memcmp: {
+                    offset: sellOffset,
+                    bytes: bs58.encode(pubkey.toBuffer())
+                }
+            }
+        ]
+
+        if (token) {
+            const tokenPubkey = new anchor.web3.PublicKey(token);
+            buyOrderFilters.push({
+                memcmp: {
+                    offset: orderTokenOffset,
+                    bytes: bs58.encode(tokenPubkey.toBuffer())
+                }
+            })
+            sellOrderFilters.push({
+                memcmp: {
+                    offset: orderTokenOffset,
+                    bytes: bs58.encode(tokenPubkey.toBuffer())
+                }
+            })
+        }
+        const buyOrderAccounts = await program.account.order.all(buyOrderFilters)
+        const sellOrderAccounts = await program.account.order.all(sellOrderFilters);
+        const mergedAccounts = [...buyOrderAccounts, ...sellOrderAccounts];
+        const tokenPdaArr: anchor.web3.PublicKey[] = [];
+        const accounts = _.orderBy(_.map(mergedAccounts, (order) => {
+            const exTokenMints = getMints();
+            const exToken = _.find(exTokenMints, (ex) => ex.mint === order.account.exToken.toBase58());
+            if (!_.some(tokenPdaArr, (token) => token.toBase58() === order.account.tokenConfig.toBase58())) {
+                tokenPdaArr.push(order.account.tokenConfig)
+            }
+            return {
+                pubkey: order.publicKey,
+                buyer: order.account.buyer,
+                seller: order.account.seller,
+                config: order.account.config,
+                token_config: order.account.tokenConfig,
+                id: Number(order.account.id),
+                created_at: Number(order.account.createdAt),
+                mark_price: Number(order.account.markPrice),
+                price_per_token: Number(order.account.pricePerToken),
+                amount: Number(order.account.amount),
+                status: _.keys(order.account.status)[0],
+                ex_token: exToken,
+                collateral: Number(order.account.pricePerToken) * Number(order.account.amount),
+                order_type: _.keys(order.account.orderType)[0],
+                offer: order.account.offer,
+                offer_id: Number(order.account.offerId),
+                token_id: Number(order.account.tokenId),
+            }
+        }), ["created_at"], ["desc"]);
+        const tokenAccounts = await program.account.tokenConfig.fetchMultiple(tokenPdaArr);
+        const availableTokens = _.compact(tokenAccounts);
+        const newOrders = _.map(accounts, (order)=>{
+            const token = _.find(availableTokens, token=> Number(token.id) === order.token_id);
+            return {
+                ...order,
+                logo: token?.logo,
+                symbol: token?.symbol,
+                name: token?.name
+            }
+        })
+        // const tradingAccounts = _.filter(accounts, (order) => order.status == "settled" || order.status == "claimed");
+        const trading_volume = _.reduce(accounts, (prev, next) => {
+            return prev + (next.mark_price * next.amount)
+        }, 0)
+       
+        return res.status(200).json({ data: { trading_volume, orders: newOrders } })
+
+    } catch (error: any) {
+        return res.status(500).json({ error: error.message })
+    }
+}
+
 const getUserAssetInfo = async (req: Request, res: Response) => {
     try {
         const { token } = req.query;
@@ -263,8 +357,8 @@ const getUserAssetInfo = async (req: Request, res: Response) => {
             }
         }), ["created_at"], ["desc"]);
 
-        const tradingAccounts = _.filter(accounts, (order) => order.status == "settled" || order.status == "claimed");
-        const trading_volume = _.reduce(tradingAccounts, (prev, next) => {
+        // const tradingAccounts = _.filter(accounts, (order) => order.status == "settled" || order.status == "claimed");
+        const trading_volume = _.reduce(accounts, (prev, next) => {
             return prev + (next.mark_price * next.amount)
         }, 0)
         const newProgram1 = getProgram()
@@ -288,7 +382,8 @@ const getUserAssetInfo = async (req: Request, res: Response) => {
                 is_full_match: offer.account.isFullMatch,
                 status: _.keys(offer.account.status)[0],
                 offer_type: _.keys(offer.account.offerType)[0],
-                collateral: Number(offer.account.pricePerToken) * Number(offer.account.amount)
+                collateral: Number(offer.account.pricePerToken) * Number(offer.account.amount),
+                settle_count: Number(offer.account.settleCount)
             }
         })
         const userOfferPdas: anchor.web3.PublicKey[] = _.map(userOffers, (offer) => offer.publicKey);
@@ -322,7 +417,8 @@ const getUserAssetInfo = async (req: Request, res: Response) => {
                     is_full_match: offer.isFullMatch,
                     status: _.keys(offer.status)[0],
                     offer_type: _.keys(offer.offerType)[0],
-                    collateral: Number(offer.pricePerToken) * Number(offer.amount)
+                    collateral: Number(offer.pricePerToken) * Number(offer.amount),
+                    settle_count: Number(offer.settleCount)
                 }
             })
             _.forEach(offerAcc, (offer) => {
@@ -346,5 +442,6 @@ const getUserAssetInfo = async (req: Request, res: Response) => {
 export default {
     getOrders,
     getAssets,
-    getUserAssetInfo
+    getUserAssetInfo,
+    getUserOrders
 }

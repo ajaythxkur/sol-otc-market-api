@@ -619,6 +619,12 @@ export type PremarketSolanaContract = {
           }
         },
         {
+          "name": "settleStarts",
+          "type": {
+            "option": "i64"
+          }
+        },
+        {
           "name": "name",
           "type": {
             "option": "string"

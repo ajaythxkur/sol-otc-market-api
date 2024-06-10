@@ -17,5 +17,20 @@ export const getProgram = () => {
     setProvider(provider);
     const prog: any = new Program(idl as Idl);
     const program = prog as Program<PremarketSolanaContract>;
+    program.addEventListener("offerCreated", async(event: any)=>{
+        console.log(event)
+    })
+    program.addEventListener("offerCancelled", async(event: any)=>{
+        console.log(event)
+    })
+    program.addEventListener("orderCreated", async(event: any)=>{
+        console.log(event)
+    })
+    program.addEventListener("orderSettled", async(event: any)=>{
+        console.log(event)
+    })
+    program.addEventListener("orderClaimed", async(event: any)=>{
+        console.log(event)
+    })
     return program;
 }

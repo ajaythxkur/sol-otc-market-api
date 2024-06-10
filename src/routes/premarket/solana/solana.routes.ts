@@ -20,5 +20,5 @@ router.get("/orders", orderSolanaController.getOrders)
 
 router.get("/asset-info/:authority", orderSolanaController.getUserAssetInfo);
 router.get("/assets/:authority", orderSolanaController.getAssets);
-
+router.get("/history/:authority", orderSolanaController.getUserOrders);
 export const solanaRoutes = router;
