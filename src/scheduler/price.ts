@@ -3,16 +3,40 @@ import NodeCache from "node-cache"
 import axios from "axios"
 export const cache = new NodeCache();
 import { RestClient, TokenPricesRequest } from "@hellomoon/api";
-import { getMints } from "../controllers/premarket/solana/extoken.solana.controller";
 import _ from "lodash";
+import { NATIVE_MINT } from "@solana/spl-token";
 const client = new RestClient(process.env.HELLO_MOON_BEARER!);
-
+const LOCAL_MINTS = [
+    {
+      name: 'SOLANA',
+      symbol: 'SOL',
+      mint: NATIVE_MINT.toBase58(),
+      image: 'https://i.postimg.cc/CLsCQmtW/solana-Logo-Mark.png',
+    },
+  ]
+  const DEVNET_MINTS = [
+    {
+      name: 'SOLANA',
+      symbol: 'SOL',
+      mint: NATIVE_MINT.toBase58(),
+      image: 'https://i.postimg.cc/CLsCQmtW/solana-Logo-Mark.png',
+    },
+    {
+      name: 'Strong Legends',
+      symbol: 'LGND',
+      mint: '379232W1wUh7N3eHdxtqknsVwJLfCPbz9vzraEHkVE8g',
+      image: '',
+    },
+  ]
 
 const getPrice = async() => {
     try{
-    console.log(`Fetching prices every 1 minute`)
-    const mints = getMints();
-    const arrayOfMints = mints.map(token=> token.mint);
+    console.log(`Fetching prices every 5 minute`)
+    let exTokenMints = LOCAL_MINTS;
+    if(process.env.SOLANA_ENV == "devnet"){
+        exTokenMints = DEVNET_MINTS;
+    }
+    const arrayOfMints = exTokenMints.map(token=> token.mint);
     const response = await client.send(new TokenPricesRequest({
         granularity: "ONE_HOUR",
         mint: arrayOfMints,
@@ -21,10 +45,11 @@ const getPrice = async() => {
             offset: 0
         }
     }))
+
     const prices = response?.data.map(token=> {
         const price = token.price / 10 ** 6;
         const volume = token.volume / 10 ** 6;
-        const mint = _.find(mints, (ex) => ex.mint === token.mint)
+        const mint = _.find(exTokenMints, (ex) => ex.mint === token.mint)
         return {
             ...mint,
             price,
@@ -33,10 +58,11 @@ const getPrice = async() => {
     })
     cache.set("prices", prices, 2 * 60 * 1000000)
 }catch(err:any){
+    console.log(err)
     console.log(`[hellomoon]: Error ${err.message}`)
 }
 }
-cron.schedule("1 * * * * *", () => {
+cron.schedule("5 * * * * *", () => {
     getPrice()
 })
 getPrice()

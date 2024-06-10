@@ -1,4 +1,8 @@
-import { Client, IntentsBitField } from "discord.js";
+import { Client, IntentsBitField, TextChannel } from "discord.js";
+import embed from "./embed"
+import { program } from "../programs/solana/program.solana";
+import axios from "axios";
+import _ from "lodash";
 export const client = new Client({
     intents: [
         IntentsBitField.Flags.Guilds,
@@ -19,4 +23,3 @@ export const client = new Client({
         console.log(`[discord]: Error `, err.message)
     }
 })();
-import "./embed"

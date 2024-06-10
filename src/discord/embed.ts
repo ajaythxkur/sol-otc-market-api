@@ -34,7 +34,7 @@ const createEmbedMessage = (title: string, url: string, description: string, fie
         description,
         fields,
         footer: {
-          text: "Legends Trade",
+          text: `Legends Trade .. ${process.env.SOLANA_ENV}`,
         },
     }
 }

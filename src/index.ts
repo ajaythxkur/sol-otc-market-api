@@ -4,7 +4,7 @@ import cors from "cors";
 dotenv.config();
 import "./discord/index"
 import discordEmbed from "./discord/embed";
-import { UserResolvable } from "discord.js";
+import { TextChannel, UserResolvable } from "discord.js";
 const app: Express = express();
 app.use(express.json());
 app.use(cors())
@@ -14,18 +14,31 @@ import "./database/mongo";
 app.get("/", async(_req: Request, res: Response)=>{
     return res.send("Legends up!!");
 })
-import { CommonRoutes } from "./routes/common.routes";
-app.use("/app", CommonRoutes);
-
 import { preMarketRoutes } from "./routes/premarket/base.routes";
+import { client } from "./discord/index";
 app.use("/pre", preMarketRoutes);
 
-app.post("/notify/:id", async(req: Request, res: Response)=>{
+app.post("/notify", async(req: Request, res: Response)=>{
+    try{
+
+        const tradingChannelId = "1083462079182295130";
+        const request = req.body;
+        const channel = client.channels.cache.get(tradingChannelId) as TextChannel;
+        if (channel) {
+            channel.send({ embeds: [request] });
+        } else {
+            console.log(`Channel not found: ${tradingChannelId}`);
+        }
+        return res.json({ status: 200, message: "Embed sent" })
+    }catch(err: any){
+        return res.json({ status: 500, error: err.message })
+    }
+})
+app.post("/notify-user/:id", async(req: Request, res: Response)=>{
     try{
         const id: UserResolvable = req.params.id;
         const request = req.body;
-        const embed = discordEmbed.createEmbedMessage(request.title, request.url, request.description, request.fields);
-        const embedRes = await discordEmbed.sendEmbedMessage(id, embed);
+        const embedRes = await discordEmbed.sendEmbedMessage(id, request);
         if(!embedRes.status){
             throw new Error(embedRes.message)
         }
