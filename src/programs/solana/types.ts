@@ -5,7 +5,7 @@
  * IDL can be found at `target/idl/premarket_solana_contract.json`.
  */
 export type PremarketSolanaContract = {
-  "address": "2S1Q7jtSsdr9rXLwN8Qfz5bYB8N6u8J6gt3NsrMAtrxT",
+  "address": "63BZqM69xuGP2EhjVhen8SpjCzNKEhZyPFJzJJkpB7LP",
   "metadata": {
     "name": "premarketSolanaContract",
     "version": "0.1.0",
