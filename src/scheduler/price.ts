@@ -22,10 +22,16 @@ const LOCAL_MINTS = [
       image: 'https://i.postimg.cc/CLsCQmtW/solana-Logo-Mark.png',
     },
     {
-      name: 'Strong Legends',
-      symbol: 'LGND',
-      mint: '379232W1wUh7N3eHdxtqknsVwJLfCPbz9vzraEHkVE8g',
-      image: '',
+      name: 'USDT (Saber Devnet)',
+      symbol: 'USDT',
+      mint: 'EJwZgeZrdC8TXTQbQBoL6bfuAnFUUy1PVCMB4DYPzVaS',
+      image: 'https://s2.coinmarketcap.com/static/img/coins/64x64/825.png',
+    },
+    {
+      name: 'USDC (Saber Devnet)',
+      symbol: 'USDC',
+      mint: '2tWC4JAdL4AxEFJySziYJfsAnW2MHKRo98vbAPiRDSk8',
+      image: 'https://s2.coinmarketcap.com/static/img/coins/64x64/825.png',
     },
   ]
 
@@ -36,6 +42,7 @@ const getPrice = async() => {
     if(process.env.SOLANA_ENV == "devnet"){
         exTokenMints = DEVNET_MINTS;
     }
+    console.log(exTokenMints)
     const arrayOfMints = exTokenMints.map(token=> token.mint);
     const response = await client.send(new TokenPricesRequest({
         granularity: "ONE_HOUR",
@@ -52,11 +59,29 @@ const getPrice = async() => {
         const mint = _.find(exTokenMints, (ex) => ex.mint === token.mint)
         return {
             ...mint,
-            price: price.toFixed(2),
+            price: price.toFixed(2) || 1,
             volume
         }
     })
-    cache.set("prices", prices, 2 * 60 * 1000000)
+    const extrafortest = [
+      {
+        name: 'USDT (Saber Devnet)',
+        symbol: 'USDT',
+        mint: 'EJwZgeZrdC8TXTQbQBoL6bfuAnFUUy1PVCMB4DYPzVaS',
+        image: 'https://s2.coinmarketcap.com/static/img/coins/64x64/825.png',
+        price: "1",
+        volume: "7726267272"
+      },
+      {
+        name: 'USDC (Saber Devnet)',
+        symbol: 'USDC',
+        mint: '2tWC4JAdL4AxEFJySziYJfsAnW2MHKRo98vbAPiRDSk8',
+        image: 'https://s2.coinmarketcap.com/static/img/coins/64x64/825.png',
+        price: "1",
+        volume: "7726267272"
+      },
+    ]
+    cache.set("prices", [...prices, ...extrafortest], 2 * 60 * 1000000)
 }catch(err:any){
     console.log(err)
     console.log(`[hellomoon]: Error ${err.message}`)

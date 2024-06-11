@@ -20,7 +20,7 @@ GET {{host}}/pre/solana/ex-token
 
 ###
 
-GET {{host}}/pre/solana/prices
+GET {{host}}/pre/solana/ex-token-with-prices
 
 ###START###
 GET {{host}}/pre/solana/config
