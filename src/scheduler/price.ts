@@ -75,7 +75,7 @@ const getPrice = async() => {
       {
         name: 'USDC (Saber Devnet)',
         symbol: 'USDC',
-        mint: '2tWC4JAdL4AxEFJySziYJfsAnW2MHKRo98vbAPiRDSk8',
+        mint: 'Gh9ZwEmdLJ8DscKNTkTqPbNwLNNBjuSzaG9Vp2KGtKJr',
         image: 'https://s2.coinmarketcap.com/static/img/coins/64x64/825.png',
         price: "1",
         volume: "7726267272"
