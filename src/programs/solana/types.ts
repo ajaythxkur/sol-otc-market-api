@@ -2,12 +2,12 @@
  * Program IDL in camelCase format in order to be used in JS/TS.
  *
  * Note that this is only a type helper and is not the actual IDL. The original
- * IDL can be found at `target/idl/premarket_solana_contract.json`.
+ * IDL can be found at `target/idl/premarket_program.json`.
  */
-export type PremarketSolanaContract = {
-  "address": "63BZqM69xuGP2EhjVhen8SpjCzNKEhZyPFJzJJkpB7LP",
+export type PremarketProgram = {
+  "address": "6uqh2JgUmhU9mRreWxKXz3gxf5ZVcXvD3xwwdy9UwgT",
   "metadata": {
-    "name": "premarketSolanaContract",
+    "name": "premarketProgram",
     "version": "0.1.0",
     "spec": "0.1.0",
     "description": "Created with Anchor"

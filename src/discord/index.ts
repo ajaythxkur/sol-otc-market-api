@@ -1,6 +1,6 @@
 import { Client, IntentsBitField, EmbedBuilder, TextChannel } from "discord.js";
 import idl from '../programs/solana/idl.json';
-import { PremarketSolanaContract } from '../programs/solana/types';
+import { PremarketProgram } from '../programs/solana/types';
 import "../database/mongo"
 import {
     AnchorProvider,
@@ -42,7 +42,7 @@ const EXPLORER = `https://explorer.solana.com/tx/`;
         })
         setProvider(provider)
         const prog: any = new Program(idl as Idl)
-        const program = prog as Program<PremarketSolanaContract>;
+        const program = prog as Program<PremarketProgram>;
         let offerCreatedEventCount = 0;
         program.addEventListener("offerCreated", async (event: any, _slot, sig) => {
             if (offerCreatedEventCount == 1) {

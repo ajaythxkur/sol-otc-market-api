@@ -1,7 +1,7 @@
 {
-  "address": "63BZqM69xuGP2EhjVhen8SpjCzNKEhZyPFJzJJkpB7LP",
+  "address": "6uqh2JgUmhU9mRreWxKXz3gxf5ZVcXvD3xwwdy9UwgT",
   "metadata": {
-    "name": "premarket_solana_contract",
+    "name": "premarket_program",
     "version": "0.1.0",
     "spec": "0.1.0",
     "description": "Created with Anchor"
