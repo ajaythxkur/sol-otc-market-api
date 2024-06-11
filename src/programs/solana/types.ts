@@ -739,19 +739,6 @@ export type PremarketSolanaContract = {
       ]
     },
     {
-      "name": "orderCancelled",
-      "discriminator": [
-        108,
-        56,
-        128,
-        68,
-        168,
-        113,
-        168,
-        239
-      ]
-    },
-    {
       "name": "orderClaimed",
       "discriminator": [
         216,
@@ -1039,32 +1026,28 @@ export type PremarketSolanaContract = {
         "kind": "struct",
         "fields": [
           {
+            "name": "tokenConfig",
+            "type": "pubkey"
+          },
+          {
             "name": "authority",
             "type": "pubkey"
           },
           {
-            "name": "id",
-            "type": "u64"
+            "name": "offer",
+            "type": "pubkey"
+          },
+          {
+            "name": "filledAmount",
+            "type": "f64"
           },
           {
             "name": "markPrice",
             "type": "f64"
           },
           {
-            "name": "amount",
+            "name": "remainingAmount",
             "type": "f64"
-          },
-          {
-            "name": "tokenConfig",
-            "type": "pubkey"
-          },
-          {
-            "name": "exToken",
-            "type": "pubkey"
-          },
-          {
-            "name": "offer",
-            "type": "pubkey"
           }
         ]
       }
@@ -1075,32 +1058,28 @@ export type PremarketSolanaContract = {
         "kind": "struct",
         "fields": [
           {
-            "name": "authority",
+            "name": "tokenConfig",
             "type": "pubkey"
           },
           {
-            "name": "id",
-            "type": "u64"
+            "name": "offerType",
+            "type": {
+              "defined": {
+                "name": "offerType"
+              }
+            }
           },
           {
-            "name": "markPrice",
-            "type": "f64"
+            "name": "offer",
+            "type": "pubkey"
           },
           {
             "name": "amount",
             "type": "f64"
           },
           {
-            "name": "tokenConfig",
-            "type": "pubkey"
-          },
-          {
-            "name": "exToken",
-            "type": "pubkey"
-          },
-          {
-            "name": "offer",
-            "type": "pubkey"
+            "name": "markPrice",
+            "type": "f64"
           }
         ]
       }
@@ -1221,43 +1200,23 @@ export type PremarketSolanaContract = {
       }
     },
     {
-      "name": "orderCancelled",
-      "type": {
-        "kind": "struct",
-        "fields": [
-          {
-            "name": "buyer",
-            "type": "pubkey"
-          },
-          {
-            "name": "seller",
-            "type": "pubkey"
-          },
-          {
-            "name": "order",
-            "type": "pubkey"
-          },
-          {
-            "name": "markPrice",
-            "type": "f64"
-          },
-          {
-            "name": "tokenConfig",
-            "type": "pubkey"
-          },
-          {
-            "name": "exToken",
-            "type": "pubkey"
-          }
-        ]
-      }
-    },
-    {
       "name": "orderClaimed",
       "type": {
         "kind": "struct",
         "fields": [
           {
+            "name": "tokenConfig",
+            "type": "pubkey"
+          },
+          {
+            "name": "authority",
+            "type": "pubkey"
+          },
+          {
+            "name": "offer",
+            "type": "pubkey"
+          },
+          {
             "name": "buyer",
             "type": "pubkey"
           },
@@ -1270,20 +1229,8 @@ export type PremarketSolanaContract = {
             "type": "f64"
           },
           {
-            "name": "order",
-            "type": "pubkey"
-          },
-          {
             "name": "amount",
             "type": "f64"
-          },
-          {
-            "name": "tokenConfig",
-            "type": "pubkey"
-          },
-          {
-            "name": "exToken",
-            "type": "pubkey"
           }
         ]
       }
@@ -1294,32 +1241,36 @@ export type PremarketSolanaContract = {
         "kind": "struct",
         "fields": [
           {
-            "name": "buyer",
+            "name": "tokenConfig",
             "type": "pubkey"
           },
           {
-            "name": "seller",
+            "name": "authority",
             "type": "pubkey"
-          },
-          {
-            "name": "markPrice",
-            "type": "f64"
           },
           {
             "name": "offer",
             "type": "pubkey"
           },
           {
-            "name": "amount",
+            "name": "orderBy",
+            "type": "pubkey"
+          },
+          {
+            "name": "offerType",
+            "type": {
+              "defined": {
+                "name": "offerType"
+              }
+            }
+          },
+          {
+            "name": "markPrice",
             "type": "f64"
           },
           {
-            "name": "tokenConfig",
-            "type": "pubkey"
-          },
-          {
-            "name": "exToken",
-            "type": "pubkey"
+            "name": "amount",
+            "type": "f64"
           }
         ]
       }
@@ -1330,6 +1281,18 @@ export type PremarketSolanaContract = {
         "kind": "struct",
         "fields": [
           {
+            "name": "tokenConfig",
+            "type": "pubkey"
+          },
+          {
+            "name": "authority",
+            "type": "pubkey"
+          },
+          {
+            "name": "offer",
+            "type": "pubkey"
+          },
+          {
             "name": "buyer",
             "type": "pubkey"
           },
@@ -1342,20 +1305,8 @@ export type PremarketSolanaContract = {
             "type": "f64"
           },
           {
-            "name": "order",
-            "type": "pubkey"
-          },
-          {
             "name": "amount",
             "type": "f64"
-          },
-          {
-            "name": "tokenConfig",
-            "type": "pubkey"
-          },
-          {
-            "name": "exToken",
-            "type": "pubkey"
           }
         ]
       }

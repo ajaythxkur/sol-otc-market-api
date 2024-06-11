@@ -733,19 +733,6 @@
       ]
     },
     {
-      "name": "OrderCancelled",
-      "discriminator": [
-        108,
-        56,
-        128,
-        68,
-        168,
-        113,
-        168,
-        239
-      ]
-    },
-    {
       "name": "OrderClaimed",
       "discriminator": [
         216,
@@ -1033,32 +1020,28 @@
         "kind": "struct",
         "fields": [
           {
+            "name": "token_config",
+            "type": "pubkey"
+          },
+          {
             "name": "authority",
             "type": "pubkey"
           },
           {
-            "name": "id",
-            "type": "u64"
+            "name": "offer",
+            "type": "pubkey"
+          },
+          {
+            "name": "filled_amount",
+            "type": "f64"
           },
           {
             "name": "mark_price",
             "type": "f64"
           },
           {
-            "name": "amount",
+            "name": "remaining_amount",
             "type": "f64"
-          },
-          {
-            "name": "token_config",
-            "type": "pubkey"
-          },
-          {
-            "name": "ex_token",
-            "type": "pubkey"
-          },
-          {
-            "name": "offer",
-            "type": "pubkey"
           }
         ]
       }
@@ -1069,32 +1052,28 @@
         "kind": "struct",
         "fields": [
           {
-            "name": "authority",
+            "name": "token_config",
             "type": "pubkey"
           },
           {
-            "name": "id",
-            "type": "u64"
+            "name": "offer_type",
+            "type": {
+              "defined": {
+                "name": "OfferType"
+              }
+            }
           },
           {
-            "name": "mark_price",
-            "type": "f64"
+            "name": "offer",
+            "type": "pubkey"
           },
           {
             "name": "amount",
             "type": "f64"
           },
           {
-            "name": "token_config",
-            "type": "pubkey"
-          },
-          {
-            "name": "ex_token",
-            "type": "pubkey"
-          },
-          {
-            "name": "offer",
-            "type": "pubkey"
+            "name": "mark_price",
+            "type": "f64"
           }
         ]
       }
@@ -1215,43 +1194,23 @@
       }
     },
     {
-      "name": "OrderCancelled",
-      "type": {
-        "kind": "struct",
-        "fields": [
-          {
-            "name": "buyer",
-            "type": "pubkey"
-          },
-          {
-            "name": "seller",
-            "type": "pubkey"
-          },
-          {
-            "name": "order",
-            "type": "pubkey"
-          },
-          {
-            "name": "mark_price",
-            "type": "f64"
-          },
-          {
-            "name": "token_config",
-            "type": "pubkey"
-          },
-          {
-            "name": "ex_token",
-            "type": "pubkey"
-          }
-        ]
-      }
-    },
-    {
       "name": "OrderClaimed",
       "type": {
         "kind": "struct",
         "fields": [
           {
+            "name": "token_config",
+            "type": "pubkey"
+          },
+          {
+            "name": "authority",
+            "type": "pubkey"
+          },
+          {
+            "name": "offer",
+            "type": "pubkey"
+          },
+          {
             "name": "buyer",
             "type": "pubkey"
           },
@@ -1264,20 +1223,8 @@
             "type": "f64"
           },
           {
-            "name": "order",
-            "type": "pubkey"
-          },
-          {
             "name": "amount",
             "type": "f64"
-          },
-          {
-            "name": "token_config",
-            "type": "pubkey"
-          },
-          {
-            "name": "ex_token",
-            "type": "pubkey"
           }
         ]
       }
@@ -1288,32 +1235,36 @@
         "kind": "struct",
         "fields": [
           {
-            "name": "buyer",
+            "name": "token_config",
             "type": "pubkey"
           },
           {
-            "name": "seller",
+            "name": "authority",
             "type": "pubkey"
-          },
-          {
-            "name": "mark_price",
-            "type": "f64"
           },
           {
             "name": "offer",
             "type": "pubkey"
           },
           {
-            "name": "amount",
+            "name": "order_by",
+            "type": "pubkey"
+          },
+          {
+            "name": "offer_type",
+            "type": {
+              "defined": {
+                "name": "OfferType"
+              }
+            }
+          },
+          {
+            "name": "mark_price",
             "type": "f64"
           },
           {
-            "name": "token_config",
-            "type": "pubkey"
-          },
-          {
-            "name": "ex_token",
-            "type": "pubkey"
+            "name": "amount",
+            "type": "f64"
           }
         ]
       }
@@ -1324,6 +1275,18 @@
         "kind": "struct",
         "fields": [
           {
+            "name": "token_config",
+            "type": "pubkey"
+          },
+          {
+            "name": "authority",
+            "type": "pubkey"
+          },
+          {
+            "name": "offer",
+            "type": "pubkey"
+          },
+          {
             "name": "buyer",
             "type": "pubkey"
           },
@@ -1336,20 +1299,8 @@
             "type": "f64"
           },
           {
-            "name": "order",
-            "type": "pubkey"
-          },
-          {
             "name": "amount",
             "type": "f64"
-          },
-          {
-            "name": "token_config",
-            "type": "pubkey"
-          },
-          {
-            "name": "ex_token",
-            "type": "pubkey"
           }
         ]
       }

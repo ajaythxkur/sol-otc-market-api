@@ -38,20 +38,20 @@ const createEmbedMessage = (title: string, url: string, description: string, fie
         },
     }
 }
-const sendEmbedMessage = async(id: UserResolvable, newEmbed: any) => {
-    try{
-        const user = await client.users.fetch(id);
-        if(!user){
-            throw new Error(`Discord user not found`)
-        }
-        user.send({embeds: [newEmbed]});
-        return {status: 1, message:"User notified"};
-    }catch(err: any){
-        console.log(`[error]: Discord embed error => ${err.message}`)
-        return {status: 0, message:err.message};
-    }
-}
+// const sendEmbedMessage = async(id: UserResolvable, newEmbed: any) => {
+//     try{
+//         const user = await client.users.fetch(id);
+//         if(!user){
+//             throw new Error(`Discord user not found`)
+//         }
+//         user.send({embeds: [newEmbed]});
+//         return {status: 1, message:"User notified"};
+//     }catch(err: any){
+//         console.log(`[error]: Discord embed error => ${err.message}`)
+//         return {status: 0, message:err.message};
+//     }
+// }
 export default {
-    sendEmbedMessage,
+    // sendEmbedMessage,
     createEmbedMessage
 }

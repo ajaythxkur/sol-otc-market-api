@@ -52,7 +52,7 @@ const getPrice = async() => {
         const mint = _.find(exTokenMints, (ex) => ex.mint === token.mint)
         return {
             ...mint,
-            price,
+            price: price.toFixed(2),
             volume
         }
     })
