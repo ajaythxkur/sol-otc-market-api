@@ -28,9 +28,9 @@ const LOCAL_MINTS = [
       image: 'https://s2.coinmarketcap.com/static/img/coins/64x64/825.png',
     },
     {
-      name: 'USDC (Saber Devnet)',
+      name: 'USDC Dev',
       symbol: 'USDC',
-      mint: '2tWC4JAdL4AxEFJySziYJfsAnW2MHKRo98vbAPiRDSk8',
+      mint: 'Gh9ZwEmdLJ8DscKNTkTqPbNwLNNBjuSzaG9Vp2KGtKJr',
       image: 'https://s2.coinmarketcap.com/static/img/coins/64x64/825.png',
     },
   ]
@@ -42,7 +42,6 @@ const getPrice = async() => {
     if(process.env.SOLANA_ENV == "devnet"){
         exTokenMints = DEVNET_MINTS;
     }
-    console.log(exTokenMints)
     const arrayOfMints = exTokenMints.map(token=> token.mint);
     const response = await client.send(new TokenPricesRequest({
         granularity: "ONE_HOUR",
@@ -73,7 +72,7 @@ const getPrice = async() => {
         volume: "7726267272"
       },
       {
-        name: 'USDC (Saber Devnet)',
+        name: 'USDC Dev',
         symbol: 'USDC',
         mint: 'Gh9ZwEmdLJ8DscKNTkTqPbNwLNNBjuSzaG9Vp2KGtKJr',
         image: 'https://s2.coinmarketcap.com/static/img/coins/64x64/825.png',

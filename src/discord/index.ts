@@ -45,10 +45,11 @@ const EXPLORER = `https://explorer.solana.com/tx/`;
         const program = prog as Program<PremarketProgram>;
         let offerCreatedEventCount = 0;
         program.addEventListener("offerCreated", async (event: any, _slot, sig) => {
-            if (offerCreatedEventCount == 1) {
+            if (offerCreatedEventCount != 0) {
                 offerCreatedEventCount = 0;
                 return;
             }
+            offerCreatedEventCount = 1;
             console.log("offerCreatedEvent => ", event)
             const token = await program.account.tokenConfig.fetch(event.tokenConfig);
             const offerType = _.keys(event.offerType)[0];
@@ -67,14 +68,15 @@ const EXPLORER = `https://explorer.solana.com/tx/`;
             if (channel) {
                 channel.send({ embeds: [embedMsg] });
             }
-            offerCreatedEventCount = 1;
         })
         let offerCancelledCount = 0;
         program.addEventListener("offerCancelled", async (event: any, _slot, sig) => {
-            if(offerCancelledCount == 1){
+            if(offerCancelledCount != 0){
                 offerCancelledCount = 0
                 return;
             }
+            offerCancelledCount = 1;
+
             console.log("offerCancelledEvent => ", event)
             const authority = event.authority.toBase58();
             const token = await program.account.tokenConfig.fetch(event.tokenConfig);
@@ -97,14 +99,14 @@ const EXPLORER = `https://explorer.solana.com/tx/`;
                     user.send({ embeds: [embedMsg] });
                 }
             }
-            offerCancelledCount = 1;
         })
         let orderCreatedCount = 0;
         program.addEventListener("orderCreated", async (event: any, _slot, sig) => {
-            if(orderCreatedCount == 1){
+            if(orderCreatedCount != 0){
                 orderCreatedCount = 0
                 return;
             }
+            orderCreatedCount = 1;
             console.log("orderCreatedEvent => ", event)
             const token = await program.account.tokenConfig.fetch(event.tokenConfig);
             let authority = event.authority.toBase58();
@@ -129,14 +131,15 @@ const EXPLORER = `https://explorer.solana.com/tx/`;
                     user.send({ embeds: [embedMsg] });
                 }
             }
-            orderCreatedCount = 1;
         })
         let orderSettledCount = 0;
         program.addEventListener("orderSettled", async (event: any, _slot, sig) => {
-            if(orderSettledCount == 1){
+            if(orderSettledCount != 0){
                 orderSettledCount = 0
                 return;
             }
+            orderSettledCount = 1;
+
             console.log("orderSettledEvent => ", event)
             const token = await program.account.tokenConfig.fetch(event.tokenConfig);
             let authority = event.authority.toBase58();
@@ -161,14 +164,15 @@ const EXPLORER = `https://explorer.solana.com/tx/`;
                     user.send({ embeds: [embedMsg] });
                 }
             }
-            orderSettledCount = 1;
         })
         let orderClaimedCount = 0;
         program.addEventListener("orderClaimed", async (event: any, _slot, sig) => {
-            if(orderClaimedCount == 1){
+            if(orderClaimedCount != 0){
                 orderClaimedCount = 0
                 return;
             }
+            orderClaimedCount = 1;
+
             const token = await program.account.tokenConfig.fetch(event.tokenConfig);
             let authority = event.authority.toBase58();
             let seller = event.seller.toBase58();
@@ -192,7 +196,6 @@ const EXPLORER = `https://explorer.solana.com/tx/`;
                     user.send({ embeds: [embedMsg] });
                 }
             }
-            orderClaimedCount = 1;
         })
     } catch (err: any) {
         console.log(`[discord]: Error `, err.message)
