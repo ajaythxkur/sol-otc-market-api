@@ -1,5 +1,5 @@
 {
-  "address": "CqcNyK7knQsEAQL8vg3jeyLEDgVXC1xTPEohx1xau4Np",
+  "address": "2cyq6jwDmuFFpmBWVwdcUuGHft6ATfBbqs3v3YkDkps4",
   "metadata": {
     "name": "premarket_program",
     "version": "0.1.0",
@@ -7,6 +7,66 @@
     "description": "Created with Anchor"
   },
   "instructions": [
+    {
+      "name": "cancel_buy_order",
+      "discriminator": [
+        168,
+        199,
+        175,
+        242,
+        230,
+        250,
+        27,
+        100
+      ],
+      "accounts": [
+        {
+          "name": "config",
+          "writable": true
+        },
+        {
+          "name": "token_config",
+          "writable": true
+        },
+        {
+          "name": "offer",
+          "writable": true
+        },
+        {
+          "name": "order",
+          "writable": true
+        },
+        {
+          "name": "ex_token"
+        },
+        {
+          "name": "fee_ata",
+          "writable": true
+        },
+        {
+          "name": "user_ata",
+          "writable": true
+        },
+        {
+          "name": "escrow_token_account",
+          "writable": true
+        },
+        {
+          "name": "token_program"
+        },
+        {
+          "name": "authority",
+          "writable": true,
+          "signer": true
+        }
+      ],
+      "args": [
+        {
+          "name": "order_id",
+          "type": "u64"
+        }
+      ]
+    },
     {
       "name": "cancel_offer",
       "discriminator": [
@@ -59,6 +119,66 @@
       "args": [
         {
           "name": "offer_id",
+          "type": "u64"
+        }
+      ]
+    },
+    {
+      "name": "cancel_sell_order",
+      "discriminator": [
+        35,
+        49,
+        106,
+        38,
+        91,
+        127,
+        157,
+        20
+      ],
+      "accounts": [
+        {
+          "name": "config",
+          "writable": true
+        },
+        {
+          "name": "token_config",
+          "writable": true
+        },
+        {
+          "name": "offer",
+          "writable": true
+        },
+        {
+          "name": "order",
+          "writable": true
+        },
+        {
+          "name": "ex_token"
+        },
+        {
+          "name": "fee_ata",
+          "writable": true
+        },
+        {
+          "name": "user_ata",
+          "writable": true
+        },
+        {
+          "name": "escrow_token_account",
+          "writable": true
+        },
+        {
+          "name": "token_program"
+        },
+        {
+          "name": "authority",
+          "writable": true,
+          "signer": true
+        }
+      ],
+      "args": [
+        {
+          "name": "order_id",
           "type": "u64"
         }
       ]
@@ -887,6 +1007,16 @@
       "code": 6022,
       "name": "OrderNotPending",
       "msg": "Order status not pending"
+    },
+    {
+      "code": 6023,
+      "name": "TokenNotCancelled",
+      "msg": "Token status not cancelled"
+    },
+    {
+      "code": 6024,
+      "name": "InvalidOrderAuthority",
+      "msg": "Order authority is not correct"
     }
   ],
   "types": [
@@ -1318,6 +1448,9 @@
           },
           {
             "name": "Claimed"
+          },
+          {
+            "name": "Cancelled"
           }
         ]
       }

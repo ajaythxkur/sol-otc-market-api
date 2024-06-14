@@ -29,10 +29,16 @@ const EXPLORER = `https://explorer.solana.com/tx/`;
         client.on("ready", async (c) => {
             console.log(`[discord]: ${c.user.tag} is ready!!`);
         })
-        let endpoint = 'http://127.0.0.1:8899'
-        const SOLANA_ENV = process.env.SOLANA_ENV!
-        if (SOLANA_ENV && SOLANA_ENV === ('devnet' || 'mainnet' || 'testnet')) {
-            endpoint = web3.clusterApiUrl(SOLANA_ENV)
+        let endpoint = web3.clusterApiUrl("mainnet-beta") 
+        const environment = process.env.SOLANA_ENV;
+        if(environment == "localnet"){
+            endpoint = "http://127.0.0.1:8899";
+        }
+        if(environment == "devnet"){
+            endpoint = web3.clusterApiUrl("devnet") 
+        }
+        if(environment == "testnet"){
+            endpoint = web3.clusterApiUrl("testnet") 
         }
         const connection: web3.Connection = new web3.Connection(endpoint)
         const keypair = web3.Keypair.generate();

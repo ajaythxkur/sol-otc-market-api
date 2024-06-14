@@ -5,7 +5,7 @@
  * IDL can be found at `target/idl/premarket_program.json`.
  */
 export type PremarketProgram = {
-  "address": "CqcNyK7knQsEAQL8vg3jeyLEDgVXC1xTPEohx1xau4Np",
+  "address": "2cyq6jwDmuFFpmBWVwdcUuGHft6ATfBbqs3v3YkDkps4",
   "metadata": {
     "name": "premarketProgram",
     "version": "0.1.0",
@@ -13,6 +13,66 @@ export type PremarketProgram = {
     "description": "Created with Anchor"
   },
   "instructions": [
+    {
+      "name": "cancelBuyOrder",
+      "discriminator": [
+        168,
+        199,
+        175,
+        242,
+        230,
+        250,
+        27,
+        100
+      ],
+      "accounts": [
+        {
+          "name": "config",
+          "writable": true
+        },
+        {
+          "name": "tokenConfig",
+          "writable": true
+        },
+        {
+          "name": "offer",
+          "writable": true
+        },
+        {
+          "name": "order",
+          "writable": true
+        },
+        {
+          "name": "exToken"
+        },
+        {
+          "name": "feeAta",
+          "writable": true
+        },
+        {
+          "name": "userAta",
+          "writable": true
+        },
+        {
+          "name": "escrowTokenAccount",
+          "writable": true
+        },
+        {
+          "name": "tokenProgram"
+        },
+        {
+          "name": "authority",
+          "writable": true,
+          "signer": true
+        }
+      ],
+      "args": [
+        {
+          "name": "orderId",
+          "type": "u64"
+        }
+      ]
+    },
     {
       "name": "cancelOffer",
       "discriminator": [
@@ -65,6 +125,66 @@ export type PremarketProgram = {
       "args": [
         {
           "name": "offerId",
+          "type": "u64"
+        }
+      ]
+    },
+    {
+      "name": "cancelSellOrder",
+      "discriminator": [
+        35,
+        49,
+        106,
+        38,
+        91,
+        127,
+        157,
+        20
+      ],
+      "accounts": [
+        {
+          "name": "config",
+          "writable": true
+        },
+        {
+          "name": "tokenConfig",
+          "writable": true
+        },
+        {
+          "name": "offer",
+          "writable": true
+        },
+        {
+          "name": "order",
+          "writable": true
+        },
+        {
+          "name": "exToken"
+        },
+        {
+          "name": "feeAta",
+          "writable": true
+        },
+        {
+          "name": "userAta",
+          "writable": true
+        },
+        {
+          "name": "escrowTokenAccount",
+          "writable": true
+        },
+        {
+          "name": "tokenProgram"
+        },
+        {
+          "name": "authority",
+          "writable": true,
+          "signer": true
+        }
+      ],
+      "args": [
+        {
+          "name": "orderId",
           "type": "u64"
         }
       ]
@@ -893,6 +1013,16 @@ export type PremarketProgram = {
       "code": 6022,
       "name": "orderNotPending",
       "msg": "Order status not pending"
+    },
+    {
+      "code": 6023,
+      "name": "tokenNotCancelled",
+      "msg": "Token status not cancelled"
+    },
+    {
+      "code": 6024,
+      "name": "invalidOrderAuthority",
+      "msg": "Order authority is not correct"
     }
   ],
   "types": [
@@ -1324,6 +1454,9 @@ export type PremarketProgram = {
           },
           {
             "name": "claimed"
+          },
+          {
+            "name": "cancelled"
           }
         ]
       }
