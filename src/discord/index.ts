@@ -29,13 +29,16 @@ const EXPLORER = `https://explorer.solana.com/tx/`;
         client.on("ready", async (c) => {
             console.log(`[discord]: ${c.user.tag} is ready!!`);
         })
-        let endpoint = web3.clusterApiUrl("mainnet-beta") 
+        let endpoint = web3.clusterApiUrl("mainnet-beta");
+        let tradingChannelId = "1251511082623959172"; // mainnet 1251511082623959172
         const environment = process.env.SOLANA_ENV;
         if(environment == "localnet"){
             endpoint = "http://127.0.0.1:8899";
+            tradingChannelId = "1251511960550244405"
         }
         if(environment == "devnet"){
             endpoint = web3.clusterApiUrl("devnet") 
+            tradingChannelId = "1083462079182295130";
         }
         if(environment == "testnet"){
             endpoint = web3.clusterApiUrl("testnet") 
@@ -69,7 +72,6 @@ const EXPLORER = `https://explorer.solana.com/tx/`;
                     { name: `Txn`, value: `[View](${EXPLORER}${sig}?cluster=${process.env.SOLANA_ENV || 'custom&clusterUrl=http://localhost:8899'})`, inline: true},
                 ])
                 .setColor('#eeda2d');
-            const tradingChannelId = "1083462079182295130";
             const channel = client.channels.cache.get(tradingChannelId) as TextChannel;
             if (channel) {
                 channel.send({ embeds: [embedMsg] });
