@@ -40,7 +40,7 @@ const LOCAL_MINTS = [
       name: 'USD Coin',
       symbol: 'USDC',
       mint: 'EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v',
-      image: 'https://s2.coinmarketcap.com/static/img/coins/64x64/825.png',
+      image: 'https://www.circle.com/hubfs/Pressroom/brandkit/stablecoin-logos/usdc-icon-full-color-darkbg.svg',
     },
     {
       name: 'Tether USD',
