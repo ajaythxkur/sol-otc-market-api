@@ -90,10 +90,10 @@ const getPrice = async() => {
     if(process.env.SOLANA_ENV == "devnet"){
       prices.push(
         {
-          name: 'USDC Dev',
+          name: 'USDC Devnet',
           symbol: 'USDC',
           mint: 'Gh9ZwEmdLJ8DscKNTkTqPbNwLNNBjuSzaG9Vp2KGtKJr',
-          image: 'https://s2.coinmarketcap.com/static/img/coins/64x64/825.png',
+          image: 'https://www.circle.com/hubfs/Pressroom/brandkit/stablecoin-logos/usdc-icon-full-color-darkbg.svg',
           price: "1",
           volume: 7726267272
         },
