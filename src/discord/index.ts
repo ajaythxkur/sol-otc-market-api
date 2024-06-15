@@ -31,17 +31,21 @@ const EXPLORER = `https://explorer.solana.com/tx/`;
         })
         let endpoint = web3.clusterApiUrl("mainnet-beta");
         let tradingChannelId = "1251511082623959172"; // mainnet 1251511082623959172
+        let cluster = "";
         const environment = process.env.SOLANA_ENV;
         if(environment == "localnet"){
             endpoint = "http://127.0.0.1:8899";
             tradingChannelId = "1251511960550244405"
+            cluster = "custom&clusterUrl=http://127.0.0.1:8899";
         }
         if(environment == "devnet"){
             endpoint = web3.clusterApiUrl("devnet") 
             tradingChannelId = "1083462079182295130";
+            cluster = "devnet";
         }
         if(environment == "testnet"){
             endpoint = web3.clusterApiUrl("testnet") 
+            cluster = "testnet"
         }
         const connection: web3.Connection = new web3.Connection(endpoint)
         const keypair = web3.Keypair.generate();
@@ -69,7 +73,7 @@ const EXPLORER = `https://explorer.solana.com/tx/`;
                 .addFields([
                     { name: "Amount", value: `${event.amount.toString()}`, inline: true},
                     { name: "Price", value: `$${event.markPrice.toString()}`, inline: true},
-                    { name: `Txn`, value: `[View](${EXPLORER}${sig}?cluster=${process.env.SOLANA_ENV || 'custom&clusterUrl=http://localhost:8899'})`, inline: true},
+                    { name: `Txn`, value: `[View](${EXPLORER}${sig}?cluster=${cluster})`, inline: true},
                 ])
                 .setColor('#eeda2d');
             const channel = client.channels.cache.get(tradingChannelId) as TextChannel;
@@ -98,7 +102,7 @@ const EXPLORER = `https://explorer.solana.com/tx/`;
                 { name: "Remaining Amount", value: `${event.remainingAmount.toString()}`, inline: true},
                 { name: "Filled Amount", value: `${event.filledAmount.toString()}`, inline: true },
                 { name: "Price", value: `$${event.markPrice.toString()}`, inline: true},
-                { name: `Txn`, value: `[View](${EXPLORER}${sig}?cluster=${process.env.SOLANA_ENV || 'custom&clusterUrl=http://localhost:8899'})`, inline: true},
+                { name: `Txn`, value: `[View](${EXPLORER}${sig}?cluster=${cluster})`, inline: true},
             ])
             const userDB = await User.findOne({ solanaAddress: authority });
             if (userDB && userDB.discordId && (userDB.notification == true)) {
@@ -130,7 +134,7 @@ const EXPLORER = `https://explorer.solana.com/tx/`;
                 { name: "Amount", value: `${event.amount.toString()}`, inline: true},
                 { name: `${offerType === "buy" ? "Seller" : "Buyer"}`, value: `${orderBy}`, inline: true},
                 { name: "Price", value: `${event.markPrice.toString()}`, inline: true },
-                { name: `Txn`, value: `[View](${EXPLORER}${sig}?cluster=${process.env.SOLANA_ENV || 'custom&clusterUrl=http://localhost:8899'})`, inline: true},
+                { name: `Txn`, value: `[View](${EXPLORER}${sig}?cluster=${cluster})`, inline: true},
             ])
             const userDB = await User.findOne({ solanaAddress: authority });
             if (userDB && userDB.discordId && (userDB.notification == true)) {
@@ -163,7 +167,7 @@ const EXPLORER = `https://explorer.solana.com/tx/`;
                 { name: "Amount", value: `${event.amount.toString()}`, inline: true},
                 { name: `Seller`, value: `${seller}`, inline: true},
                 { name: "Price", value: `${event.markPrice.toString()}`, inline: true },
-                { name: `Txn`, value: `[View](${EXPLORER}${sig}?cluster=${process.env.SOLANA_ENV || 'custom&clusterUrl=http://localhost:8899'})`, inline: true},
+                { name: `Txn`, value: `[View](${EXPLORER}${sig}?cluster=${cluster})`, inline: true},
             ])
             const userDB = await User.findOne({ solanaAddress: buyer });
             if (userDB && userDB.discordId && (userDB.notification == true)) {
@@ -195,7 +199,7 @@ const EXPLORER = `https://explorer.solana.com/tx/`;
                 { name: "Amount", value: `${event.amount.toString()}`, inline: true},
                 { name: `Buyer`, value: `${buyer}`, inline: true},
                 { name: "Price", value: `${event.markPrice.toString()}`, inline: true },
-                { name: `Txn`, value: `[View](${EXPLORER}${sig}?cluster=${process.env.SOLANA_ENV || 'custom&clusterUrl=http://localhost:8899'})`, inline: true},
+                { name: `Txn`, value: `[View](${EXPLORER}${sig}?cluster=${cluster})`, inline: true},
             ])
             const userDB = await User.findOne({ solanaAddress: seller });
             if (userDB && userDB.discordId && (userDB.notification == true)) {
