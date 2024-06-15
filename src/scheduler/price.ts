@@ -25,7 +25,7 @@ const LOCAL_MINTS = [
       name: 'USDC Dev',
       symbol: 'USDC',
       mint: 'Gh9ZwEmdLJ8DscKNTkTqPbNwLNNBjuSzaG9Vp2KGtKJr',
-      image: 'https://www.circle.com/hubfs/Pressroom/brandkit/stablecoin-logos/usdc-icon-full-color-darkbg.svg',
+      image: 'https://seeklogo.com/images/U/usd-coin-usdc-logo-CB4C5B1C51-seeklogo.com.png',
     },
   ]
 
@@ -40,7 +40,7 @@ const LOCAL_MINTS = [
       name: 'USD Coin',
       symbol: 'USDC',
       mint: 'EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v',
-      image: 'https://www.circle.com/hubfs/Pressroom/brandkit/stablecoin-logos/usdc-icon-full-color-darkbg.svg',
+      image: 'https://seeklogo.com/images/U/usd-coin-usdc-logo-CB4C5B1C51-seeklogo.com.png',
     },
     {
       name: 'Tether USD',
@@ -93,7 +93,7 @@ const getPrice = async() => {
           name: 'USDC Devnet',
           symbol: 'USDC',
           mint: 'Gh9ZwEmdLJ8DscKNTkTqPbNwLNNBjuSzaG9Vp2KGtKJr',
-          image: 'https://www.circle.com/hubfs/Pressroom/brandkit/stablecoin-logos/usdc-icon-full-color-darkbg.svg',
+          image: 'https://seeklogo.com/images/U/usd-coin-usdc-logo-CB4C5B1C51-seeklogo.com.png',
           price: "1",
           volume: 7726267272
         },
