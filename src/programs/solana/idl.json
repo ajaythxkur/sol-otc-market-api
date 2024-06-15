@@ -40,22 +40,26 @@
           "name": "ex_token"
         },
         {
-          "name": "fee_ata",
+          "name": "order_ata",
           "writable": true
         },
         {
-          "name": "user_ata",
+          "name": "offer_ata",
           "writable": true
         },
         {
-          "name": "escrow_token_account",
+          "name": "order_escrow",
+          "writable": true
+        },
+        {
+          "name": "offer_escrow",
           "writable": true
         },
         {
           "name": "token_program"
         },
         {
-          "name": "authority",
+          "name": "buyer",
           "writable": true,
           "signer": true
         }
@@ -156,22 +160,26 @@
           "name": "ex_token"
         },
         {
-          "name": "fee_ata",
+          "name": "order_ata",
           "writable": true
         },
         {
-          "name": "user_ata",
+          "name": "offer_ata",
           "writable": true
         },
         {
-          "name": "escrow_token_account",
+          "name": "order_escrow",
+          "writable": true
+        },
+        {
+          "name": "offer_escrow",
           "writable": true
         },
         {
           "name": "token_program"
         },
         {
-          "name": "authority",
+          "name": "seller",
           "writable": true,
           "signer": true
         }
@@ -1551,9 +1559,6 @@
           },
           {
             "name": "Settle"
-          },
-          {
-            "name": "Ended"
           },
           {
             "name": "Cancelled"

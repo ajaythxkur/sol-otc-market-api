@@ -90,7 +90,7 @@ const EXPLORER = `https://explorer.solana.com/tx/`;
             .setColor("#eeda2d")
             .setTitle("Premarket offer Cancelled!")
             .setDescription(`Your premarket offer on ${token.name} was cancelled!*`)
-            .setURL(`${FRONTEND_URL}/dashboard/${authority}/${event.tokenConfig.toBase58()}?offer=${event.offer.toBase58()}`)
+            .setURL(`${FRONTEND_URL}/dashboard/${event.tokenConfig.toBase58()}?offer=${event.offer.toBase58()}`)
             .setImage(token.logo)
             .addFields([
                 { name: "Remaining Amount", value: `${event.remainingAmount.toString()}`, inline: true},
@@ -122,7 +122,7 @@ const EXPLORER = `https://explorer.solana.com/tx/`;
             .setColor("#eeda2d")
             .setTitle("Premarket offer accepted!")
             .setDescription(`Your premarket offer on ${token.name} was accepted!*`)
-            .setURL(`${FRONTEND_URL}/dashboard/${authority}/${event.tokenConfig.toBase58()}?offer=${event.offer.toBase58()}`)
+            .setURL(`${FRONTEND_URL}/dashboard/${event.tokenConfig.toBase58()}?offer=${event.offer.toBase58()}`)
             .setImage(token.logo)
             .addFields([
                 { name: "Amount", value: `${event.amount.toString()}`, inline: true},
@@ -155,7 +155,7 @@ const EXPLORER = `https://explorer.solana.com/tx/`;
             .setColor("#eeda2d")
             .setTitle("'Premarket offer Settled!")
             .setDescription(`Your premarket offer on ${token.name} was settled!*`)
-            .setURL(`${FRONTEND_URL}/dashboard/${authority}/${event.tokenConfig.toBase58()}?offer=${event.offer.toBase58()}`)
+            .setURL(`${FRONTEND_URL}/dashboard/${event.tokenConfig.toBase58()}?offer=${event.offer.toBase58()}`)
             .setImage(token.logo)
             .addFields([
                 { name: "Amount", value: `${event.amount.toString()}`, inline: true},
@@ -187,7 +187,7 @@ const EXPLORER = `https://explorer.solana.com/tx/`;
             .setColor("#eeda2d")
             .setTitle("'Premarket offer Claimed!")
             .setDescription(`Your premarket offer on ${token.name} was claimed by Buyer!*`)
-            .setURL(`${FRONTEND_URL}/dashboard/${authority}/${event.tokenConfig.toBase58()}?offer=${event.offer.toBase58()}`)
+            .setURL(`${FRONTEND_URL}/dashboard/${event.tokenConfig.toBase58()}?offer=${event.offer.toBase58()}`)
             .setImage(token.logo)
             .addFields([
                 { name: "Amount", value: `${event.amount.toString()}`, inline: true},

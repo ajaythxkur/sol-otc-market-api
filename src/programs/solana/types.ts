@@ -46,22 +46,26 @@ export type PremarketProgram = {
           "name": "exToken"
         },
         {
-          "name": "feeAta",
+          "name": "orderAta",
           "writable": true
         },
         {
-          "name": "userAta",
+          "name": "offerAta",
           "writable": true
         },
         {
-          "name": "escrowTokenAccount",
+          "name": "orderEscrow",
+          "writable": true
+        },
+        {
+          "name": "offerEscrow",
           "writable": true
         },
         {
           "name": "tokenProgram"
         },
         {
-          "name": "authority",
+          "name": "buyer",
           "writable": true,
           "signer": true
         }
@@ -162,22 +166,26 @@ export type PremarketProgram = {
           "name": "exToken"
         },
         {
-          "name": "feeAta",
+          "name": "orderAta",
           "writable": true
         },
         {
-          "name": "userAta",
+          "name": "offerAta",
           "writable": true
         },
         {
-          "name": "escrowTokenAccount",
+          "name": "orderEscrow",
+          "writable": true
+        },
+        {
+          "name": "offerEscrow",
           "writable": true
         },
         {
           "name": "tokenProgram"
         },
         {
-          "name": "authority",
+          "name": "seller",
           "writable": true,
           "signer": true
         }
@@ -1557,9 +1565,6 @@ export type PremarketProgram = {
           },
           {
             "name": "settle"
-          },
-          {
-            "name": "ended"
           },
           {
             "name": "cancelled"
