@@ -11,7 +11,7 @@ const LOCAL_MINTS = [
       name: 'SOLANA',
       symbol: 'SOL',
       mint: NATIVE_MINT.toBase58(),
-      image: 'https://i.postimg.cc/CLsCQmtW/solana-Logo-Mark.png',
+      image: 'https://pbs.twimg.com/profile_images/1472933274209107976/6u-LQfjG_400x400.jpg',
     },
   ]
   const DEVNET_MINTS = [
@@ -19,28 +19,53 @@ const LOCAL_MINTS = [
       name: 'SOLANA',
       symbol: 'SOL',
       mint: NATIVE_MINT.toBase58(),
-      image: 'https://i.postimg.cc/CLsCQmtW/solana-Logo-Mark.png',
-    },
-    {
-      name: 'USDT (Saber Devnet)',
-      symbol: 'USDT',
-      mint: 'EJwZgeZrdC8TXTQbQBoL6bfuAnFUUy1PVCMB4DYPzVaS',
-      image: 'https://s2.coinmarketcap.com/static/img/coins/64x64/825.png',
+      image: 'https://pbs.twimg.com/profile_images/1472933274209107976/6u-LQfjG_400x400.jpg',
     },
     {
       name: 'USDC Dev',
       symbol: 'USDC',
       mint: 'Gh9ZwEmdLJ8DscKNTkTqPbNwLNNBjuSzaG9Vp2KGtKJr',
+      image: 'https://www.circle.com/hubfs/Pressroom/brandkit/stablecoin-logos/usdc-icon-full-color-darkbg.svg',
+    },
+  ]
+
+  const MAINNET_MINTS = [
+    {
+      name: 'SOLANA',
+      symbol: 'SOL',
+      mint: NATIVE_MINT.toBase58(),
+      image: 'https://pbs.twimg.com/profile_images/1472933274209107976/6u-LQfjG_400x400.jpg',
+    },
+    {
+      name: 'USD Coin',
+      symbol: 'USDC',
+      mint: 'EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v',
       image: 'https://s2.coinmarketcap.com/static/img/coins/64x64/825.png',
     },
+    {
+      name: 'Tether USD',
+      symbol: 'USDT',
+      mint: 'Es9vMFrzaCERmJfrF4H2FYD4KCoNkY11McCe8BenwNYB',
+      image: 'https://encrypted-tbn1.gstatic.com/images?q=tbn:ANd9GcRu0ODXL5NcOobKilKY3OgDPNAeU_n_-ZqfNpjhrV-DZjeRz7BH',
+    },
+    // {
+    //   name: 'Jupiter',
+    //   symbol: 'JUP',
+    //   mint: 'JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN',
+    //   image: 'https://jup.ag/svg/jupiter-logo.svg',
+    // },
+   
   ]
 
 const getPrice = async() => {
     try{
     console.log(`Fetching prices every 5 minute`)
-    let exTokenMints = LOCAL_MINTS;
+    let exTokenMints = MAINNET_MINTS;
     if(process.env.SOLANA_ENV == "devnet"){
         exTokenMints = DEVNET_MINTS;
+    }
+    if(process.env.SOLANA_ENV == "localnet"){
+      exTokenMints = LOCAL_MINTS
     }
     const arrayOfMints = exTokenMints.map(token=> token.mint);
     const response = await client.send(new TokenPricesRequest({
@@ -62,25 +87,20 @@ const getPrice = async() => {
             volume
         }
     })
-    const extrafortest = [
-      {
-        name: 'USDT (Saber Devnet)',
-        symbol: 'USDT',
-        mint: 'EJwZgeZrdC8TXTQbQBoL6bfuAnFUUy1PVCMB4DYPzVaS',
-        image: 'https://s2.coinmarketcap.com/static/img/coins/64x64/825.png',
-        price: "1",
-        volume: "7726267272"
-      },
-      {
-        name: 'USDC Dev',
-        symbol: 'USDC',
-        mint: 'Gh9ZwEmdLJ8DscKNTkTqPbNwLNNBjuSzaG9Vp2KGtKJr',
-        image: 'https://s2.coinmarketcap.com/static/img/coins/64x64/825.png',
-        price: "1",
-        volume: "7726267272"
-      },
-    ]
-    cache.set("prices", [...prices, ...extrafortest], 2 * 60 * 1000000)
+    if(process.env.SOLANA_ENV == "devnet"){
+      prices.push(
+        {
+          name: 'USDC Dev',
+          symbol: 'USDC',
+          mint: 'Gh9ZwEmdLJ8DscKNTkTqPbNwLNNBjuSzaG9Vp2KGtKJr',
+          image: 'https://s2.coinmarketcap.com/static/img/coins/64x64/825.png',
+          price: "1",
+          volume: 7726267272
+        },
+      )
+    }
+    console.log(prices)
+    cache.set("prices", prices, 2 * 60 * 1000000)
 }catch(err:any){
     console.log(err)
     console.log(`[hellomoon]: Error ${err.message}`)
