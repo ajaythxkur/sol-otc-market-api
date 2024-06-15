@@ -5,7 +5,7 @@
  * IDL can be found at `target/idl/premarket_program.json`.
  */
 export type PremarketProgram = {
-  "address": "2cyq6jwDmuFFpmBWVwdcUuGHft6ATfBbqs3v3YkDkps4",
+  "address": "B6qBsdrF6Y34sDngohbt9kiWB6p83rSWZ4Qu97X6fQaj",
   "metadata": {
     "name": "premarketProgram",
     "version": "0.1.0",
