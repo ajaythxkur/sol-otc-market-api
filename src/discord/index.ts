@@ -29,7 +29,7 @@ const EXPLORER = `https://explorer.solana.com/tx/`;
         client.on("ready", async (c) => {
             console.log(`[discord]: ${c.user.tag} is ready!!`);
         })
-        let endpoint = web3.clusterApiUrl("mainnet-beta");
+        let endpoint = "https://broken-winter-mound.solana-mainnet.quiknode.pro/63fece8f53c63eab678c176205db01048360f182/";
         let tradingChannelId = "1251511082623959172"; // mainnet 1251511082623959172
         let cluster = "";
         const environment = process.env.SOLANA_ENV;
